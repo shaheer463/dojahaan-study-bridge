@@ -31,7 +31,7 @@ mc('a1',U1+' p1','How do family members show care?',['Help each other','Hide eac
 mc('a2',U1+' p1','Which event might a family celebrate?',['A broken pencil','A birthday'],1);
 mc('a3',U1+' p1','Which one is a kind of home?',['An apartment','A train'],0);
 match('a4',U1+' p1',['Holiday','Family reunion','Family rule'],['A direction to follow at home','A special day','A time for relatives to get together'],[1,2,0],[1,1,1]);
-oral('a5',U1+' p1','Name one special time a family might celebrate.','Any special day, like a birthday or a holiday.',2);
+mc('a5',U1+' p1','Name one special time a family might celebrate.',['A birthday','A red light','A map key'],0,2);
 mc('a6',U1+' p3','Which vehicle travels on tracks?',['A boat','A train'],1);
 mc('a7',U1+' p3','Which tool helped people wash clothes long ago?',['A washboard','A telephone'],0);
 mc('a8',U1+' p3','Which invention did Thomas Edison help develop?',['A light bulb','An airplane'],0);
@@ -50,21 +50,21 @@ const L3='Our Country and Its Neighbors';
 mc('b5',L3,'Which country is above the United States?',['Canada','Mexico'],0,2);
 mc('b6',L3,'Which country is below the United States?',['Canada','Mexico'],1,1);
 match('b7','Where Do You Live? Q7',['State','Country','Continent','Planet'],['Earth','North America','Michigan','United States'],[2,3,1,0],[2,2,2,2]);
-oral('b8','Where Do You Live? Q8','Name or write your community.','Your town or city name. (Michigan is a state, not a community.)',2);
+mc('b8','Where Do You Live? Q8','Name or write your community.',['Michigan','My town','North America'],1,2);
 
 unit('u2b','Unit 2 · Part 2','Land · water · map key · seasons · resources');
 match('v5','SS Vocab Unit 2 (Land, Water)',['lake','river','plain','hill','mountain','map key'],['A wide area of flat land.','Water that flows across land.','Very high land.','Water with land all around it.','A guide to the symbols on a map.','Land that rises above the land around it.'],[3,1,0,5,2,4],[2,2,2,2,2,2]);
 fill('v6','SS Vocab Unit 2 (Land, Water)',['symbols','resources','water','oil','plants','reuse'],[['The small pictures on a map are ___.','symbols'],['Air and water are natural ___.','resources'],['We drink ___ when we feel thirsty.','water'],['Apples and corn come from ___.','plants'],['People use ___ to make gasoline.','oil'],['When I use my bag again, I ___ it.','reuse']],[2,2,2,2,2,2]);
 mc('b9','Look at the Land','Which kind of land is flat?',['Plain','Mountain'],0);
 mc('b10','Look at the Land','Which is usually higher?',['Hill','Mountain'],1);
-oral('b11','Look at the Land','Write the name of one kind of land.','plain, hill or mountain',1);
+mc('b11','Look at the Land','Write the name of one kind of land.',['Lake','Mountain','River'],1,1);
 mc('b12','Using a Map Key','What does the barn symbol mean?',['Farm','Tree'],0);
 mc('b13','The Four Seasons','Which season is often the coldest?',['Summer','Winter'],1);
 mc('b14','Get Ready for the Weather','What helps you stay dry in the rain?',['Umbrella','Sandals'],0);
 mc('b15','Get Ready for the Weather','What helps you plan what to wear?',['Weather','Map key'],0);
 mc('b16','Resources from the Ground','Where do coal and oil come from?',['Under the ground','The sky'],0);
 mc('b17','Resources from the Ground','What is used to make gasoline?',['Leaves','Oil'],1);
-oral('b18','Resources from the Ground','Name one resource found under the ground.','coal or oil');
+mc('b18','Resources from the Ground','Name one resource found under the ground.',['Coal','Air','Trees'],0);
 mc('b19','Take Care of Our World','Which action saves water?',['Turn off the tap','Leave the tap on'],0);
 mc('b20','Take Care of Our World','Which action helps keep land clean?',['Drop litter','Pick up litter'],1);
 
@@ -72,7 +72,7 @@ unit('u2t','Unit 2 · Review & Test','Unit Review · Review Practice 2 · Unit T
 const UR='Unit 2 Review';
 mc('c1',UR+' p1','Who is a neighbor?',['A person who lives nearby','A kind of map'],0);
 mc('c2',UR+' p1','Which shows what a place looks like from above?',['A map','A lunch box'],0);
-oral('c3',UR+' p1','Name a place in your community.','A place in your town, like a park, school or store. (Not "Michigan" — that is a state.)',1);
+mc('c3',UR+' p1','Name a place in your community.',['Michigan','A park','A continent'],1,1);
 mc('c4',UR+' p2','How many states are in the United States?',['7','50'],1,1);
 mc('c5',UR+' p2','Which one is our country?',['United States','Michigan'],0);
 oral('c6',UR+' p2','Copy the name of our state.','Michigan');
@@ -84,7 +84,7 @@ mc('c11',UR+' p5','Which helps you stay dry on a rainy day?',['Umbrella','Sungla
 mc('c12',UR+' p6','Tap ALL the things people get from nature.',['air','plastic toy','water','plants'],[0,2,3]);
 mc('c13',UR+' p6','Where do we get coal and oil?',['Under the ground','In the sky'],0);
 mc('c14',UR+' p6','What helps save water?',['Leave the tap on','Turn off the tap'],1);
-oral('c15',UR+' p6','Name one way to keep land or water clean.','Put the garbage in the bin.');
+mc('c15',UR+' p6','Name one way to keep land or water clean.',['Put the garbage in the bin.','Leave the tap on.','Throw trash in the lake.'],0);
 const RP='Review Practice 2';
 mc('d1',RP+' p1','Jay lives next door to Ana. What is Jay to Ana?',['A neighbor','A state'],0,2);
 fill('d2',RP+' p1',['state','country','50'],[['Michigan is a ___.','state'],['The United States is a ___.','country'],['The United States has ___ states.','50']],[2,2,2]);
@@ -96,7 +96,7 @@ mc('d7',RP+' p3','Which item helps on a rainy day?',['An umbrella','Sunglasses']
 match('d8',RP+' p4',['Spring','Summer','Fall','Winter'],['Snow and sledding','Leaves change color','Flowers start to grow','Swimming on a hot day'],[2,3,1,0],[2,2,2,2]);
 mc('d9',RP+' p4','Tap THREE natural resources.',['water','plastic toy','air','plants'],[0,2,3],2);
 mc('d10',RP+' p4','Which resource is used to make gasoline?',['Oil','Leaves'],0,2);
-oral('d11',RP+' p4','Write one way to take care of nature.','Pick up litter, turn off the tap, or reuse a bag.',2);
+mc('d11',RP+' p4','Write one way to take care of nature.',['Pick up litter.','Leave the tap on.','Throw trash on the ground.'],0,2);
 const UT='Unit 2 Test';
 mc('e1',UT+' p1','Which is a big community?',['City','Ocean'],0);
 mc('e2',UT+' p1','Who is a neighbor?',['Someone who lives near you','A river'],0);
@@ -115,14 +115,14 @@ mc('e14',UT+' p4','Which resource is used to make gasoline?',['Oil','Trees'],0,1
 mc('e15',UT+' p4','Which action helps care for nature?',['Drop litter','Reuse a bag'],1);
 
 unit('u3','Unit 3','Getting along · laws · leaders · voting · symbols · good citizens');
-oral('f1','People Get Along p1','Name one group you belong to.','A family, a class or a team.');
+mc('f1','People Get Along p1','Name one group you belong to.',['A family','A red light','Michigan'],0);
 mc('f2','People Get Along p3','A family is a group.',TF,0);
 mc('f3','People Get Along p3','Sharing helps us get along.',TF,0);
 mc('f4','People Get Along p3','It is a good idea to grab a friend’s toy.',TF,1);
 mc('f5','People Get Along p3','People in a group make plans together.',TF,0);
 mc('f6','People Get Along p3','It is safe to run in the classroom.',TF,1);
 match('f7','People Get Along p3',['Listen','Share','Take turns','Follow a rule'],['Wait until it is your turn.','Do what the rule says.','Pay attention when others talk.','Let a friend use your crayons.'],[2,3,0,1],[2,2,2,2]);
-oral('f8','People Follow Laws p1','How does stopping at a red light help people?','When cars stop, it is safer for people to cross.',2);
+mc('f8','People Follow Laws p1','How does stopping at a red light help people?',['It keeps people safe.','It makes cars go faster.'],0,2);
 mc('f9','People Follow Laws p3','People must follow laws.',TF,0,2);
 mc('f10','People Follow Laws p3','Drivers should go through a red light.',TF,1,2);
 mc('f11','People Follow Laws p3','Laws help people get along.',TF,0,2);
@@ -131,12 +131,12 @@ mc('f13','People Follow Laws p3','Laws only help people who drive.',TF,1,2);
 match('f14','People Follow Laws p3',['Law','Red light','Crosswalk','Driver'],['A place to cross a street.','A person who drives a car.','A rule people must follow.','A signal that tells drivers to stop.'],[2,3,0,1],[2,2,2,2]);
 fill('f15','Leaders Fill in the Blanks',['mayor','leader','President','governor','teacher'],[['A ___ helps a group make plans.','leader'],['A ___ helps children learn in class.','teacher'],['A ___ helps run a city.','mayor'],['A ___ helps run a state.','governor'],['The ___ helps lead our country.','President']]);
 mc('f16','Leaders Help Others p4','What did Mary McLeod Bethune start?',['A school','A park'],0);
-oral('f17','Leaders Help Others p4','How does a leader at your school help you?','A teacher helps me learn.',1);
+mc('f17','Leaders Help Others p4','How does a leader at your school help you?',['A teacher helps me learn.','A teacher drives the bus.'],0,1);
 fill('f18','Votes Fill in the Blanks',['fair','count','vote','choice','more'],[['To ___ means to make a choice.','vote'],['I pick tag. Tag is my ___.','choice'],['We ___ the votes to see how many there are.','count'],['One vote for each person is ___.','fair'],['Five votes are ___ than three votes.','more']]);
 oral('f19','Count the Class Votes','How many votes did soccer get?','5',0,'votes');
 oral('f20','Count the Class Votes','How many votes did tag get?','3',0,'votes');
 mc('f21','Count the Class Votes','Which game got more votes?',['Soccer','Tag'],0,0,'votes');
-oral('f22','Our Symbols p1','Name one U.S. symbol.','The flag, the bald eagle or the Liberty Bell.');
+mc('f22','Our Symbols p1','Name one U.S. symbol.',['The bald eagle','A red light','A lake'],0);
 mc('f23','Symbols True or False','The U.S. flag has 50 stars.',TF,0,2);
 mc('f24','Symbols True or False','The bald eagle is a U.S. symbol.',TF,0,2);
 mc('f25','Symbols True or False','Uncle Sam stands for a school.',TF,1,2);
@@ -152,7 +152,7 @@ mc('f34','Good Citizens True or False','Only adults are able to help their commu
 match('f35','Good Citizens Matching',['Clara Barton','Frederick Douglass','Nathan Hale','Eleanor Roosevelt'],['Served in the army.','Worked with Mary McLeod Bethune.','Started the American Red Cross.','Worked to end slavery.'],[2,3,0,1],[2,2,2,2]);
 mc('f36','I Help My Community','Which action helps a friend?',['Share your crayons.','Grab a toy.'],0,2);
 mc('f37','I Help My Community','Which action helps a park?',['Drop trash.','Pick up litter.'],1,2);
-oral('f38','I Help My Community','Write one thing you do to help.','Any helping job, like setting the table.',2);
+mc('f38','I Help My Community','Write one thing you do to help.',['I pick up litter.','I leave the tap on.'],0,2);
 
 unit('mt','Midterm Reviews','Midterm Review 1 and 3 (Units 1–3)');
 fill('g1','SS Midterm Review 1 p1',['holiday','geography','group'],[['A class is a ___.','group'],['A special day is a ___.','holiday'],['Maps help us learn about ___.','geography']]);
@@ -175,9 +175,9 @@ mc('g17','SS Midterm Review 3 p2','A hill is a body of water.',TF,1);
 mc('g18','SS Midterm Review 3 p2','A teacher is a leader in class.',TF,0);
 mc('g19','SS Midterm Review 3 p3','What DAY of the week is Thanksgiving?',['25','Thursday'],1,1,'nov');
 mc('g20','SS Midterm Review 3 p3','What is the DATE of Amy’s birthday?',['21','Sunday'],0,1,'nov');
-oral('g21','SS Midterm Review 3 p4','Name something you ride in.','A car, a bus, a train, a boat or an airplane.',2);
+mc('g21','SS Midterm Review 3 p4','Name something you ride in.',['A bus','A river','A globe'],0,2);
 mc('g22','SS Midterm Review 3 p4','Which season is usually colder, summer or winter?',['Summer','Winter'],1,2);
-oral('g23','SS Midterm Review 3 p4','What do you do to help at home?','Any job, like setting the table or taking out the trash.',2);
+mc('g23','SS Midterm Review 3 p4','What do you do to help at home?',['I set the table.','I leave my toys on the floor.'],0,2);
 oral('g24','SS Midterm Review 3 p4','What bird is a symbol of our country?','The bald eagle',2);
 
 unit('rv','Big Review','Grade 1 Social Studies Review (46 questions)');
@@ -205,8 +205,8 @@ mc('h20',RV+' p4','What is Kim’s street name?',['10','Pine Street'],1,0,'house
 mc('h21',RV+' p5','What DAY of the week is Thanksgiving?',['25','Thursday'],1,1,'nov');
 mc('h22',RV+' p5','What is the DATE of Amy’s birthday?',['21','Sunday'],0,0,'nov');
 [['Family members help one another.',0],['Every family lives in the same kind of home.',1],['A bus is a kind of transportation.',0],['A river is a kind of mountain.',1],['A map key tells what map symbols mean.',0,1],['Winter and summer are seasons.',0],['Water is a natural resource.',0,1],['A governor helps run a city.',1],['Taking turns helps a group get along.',0],['The U.S. flag has ten stars.',1]].forEach(([s,a,m],i)=>mc('h3'+i,RV+' p6',s,TF,a,m||0));
-oral('h41',RV+' p6','How do you help at home?','Any job, like setting the table.',2);
-oral('h42',RV+' p6','Why do families need rules?','Rules keep us safe and help us get along.',2);
+mc('h41',RV+' p6','How do you help at home?',['I set the table.','I leave my toys on the floor.'],0,2);
+mc('h42',RV+' p6','Why do families need rules?',['Rules keep us safe and help us get along.','Rules make us sick.'],0,2);
 oral('h43',RV+' p6','Where is the Statue of Liberty?','In New York Harbor.',2);
 
 /* ===================== SCIENCE · Child A ===================== */
