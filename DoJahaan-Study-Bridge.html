@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DoJahaan Study Bridge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap">
+<style>
+/* VOICE: the DoJahaan Hifz Bridge family — bright, chunky, kind; one child, one big button at a time
+   IDEA: the same bridge, now carrying school subjects: doors → unit cards → 3 steps → stars
+   PICTURE: big coloured subject doors on a sky ground; red "to practice" panel like Hifz Bridge
+   COLOUR and TYPE: sky #E8F4FB ground; blue Social Studies, green Science, orange Spelling, teal Quran; Baloo 2
+   LAYOUT: one column, 780px max; doors two-up above 620px */
+:root{
+  --sky:#E8F4FB; --sky2:#D3EAF7; --card:#FFFFFF; --ink:#1B3140; --muted:#5B7282; --line:#D5E4EE;
+  --ss:#2F6FD6; --ss-deep:#1D4C9E; --ss-soft:#DCE8FB;
+  --sci:#1E9E5A; --sci-deep:#127040; --sci-soft:#DCF5E6;
+  --word:#EE7D1E; --word-deep:#A84F06; --word-soft:#FFEBD6;
+  --hifz:#12836E; --hifz-deep:#0B5C4E;
+  --gold:#F4B400; --gold-soft:#FFF3C4; --good:#1E9E5A; --good-soft:#DCF5E6; --bad:#E0534A; --bad-soft:#FDE3E1;
+  --c:var(--ss); --cd:var(--ss-deep); --cs:var(--ss-soft);
+  color-scheme:light;
+}
+.sci{--c:var(--sci);--cd:var(--sci-deep);--cs:var(--sci-soft)}
+.w{--c:var(--word);--cd:var(--word-deep);--cs:var(--word-soft)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--sky);color:var(--ink)}
+body{font:18px/1.4 "Baloo 2","Trebuchet MS",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+.wrap{max-width:780px;margin:0 auto;padding:14px 16px 60px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,textarea:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:14px;min-height:52px}
+.back{width:52px;height:52px;border-radius:18px;background:var(--card);box-shadow:0 3px 0 var(--line);font-size:28px;font-weight:800;display:grid;place-items:center;flex:none}
+.crumb{flex:1}.crumb small{display:block;color:var(--muted);font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{display:block;font-size:22px;font-weight:800;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stars{display:flex;align-items:center;gap:4px;background:var(--gold-soft);border-radius:999px;padding:4px 12px 4px 8px;font-weight:800;font-size:20px;flex:none}
+.star{width:26px;height:26px;flex:none}
+.hero{text-align:center;padding:4px 0 14px}
+.hero svg.logo{width:110px;height:110px;filter:drop-shadow(0 4px 0 rgba(27,49,64,.12))}
+.hero h1{font-size:clamp(32px,8vw,46px);font-weight:800;color:var(--hifz-deep)}
+.hero p{margin:2px 0 0;color:var(--muted);font-size:17px}
+.kids{display:flex;justify-content:center;gap:8px;margin:12px 0 4px;flex-wrap:wrap}
+.kid{border-radius:999px;padding:6px 18px;background:var(--card);font-weight:800;box-shadow:0 3px 0 var(--line);border:3px solid transparent;min-height:48px}
+.kid.on{border-color:var(--gold);background:var(--gold-soft)}
+.kid small{font-weight:600;color:var(--muted);font-size:14px}
+.due{background:var(--gold-soft);border:3px solid #F1D57A;border-radius:24px;padding:12px 16px;margin:10px 0 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.due b{font-size:20px}.due p{margin:0;flex:1 1 200px;color:#6B5600;font-size:16px}
+.doors{display:grid;gap:16px}
+@media(min-width:620px){.doors{grid-template-columns:1fr 1fr}}
+.door{border-radius:28px;padding:20px;text-align:left;display:flex;flex-direction:column;gap:8px;color:#fff;min-height:190px;box-shadow:0 6px 0 rgba(0,0,0,.15);text-decoration:none}
+.door:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.door.ss{background:linear-gradient(160deg,#4C8BEA,var(--ss))}
+.door.sci{background:linear-gradient(160deg,#35BD74,var(--sci))}
+.door.w{background:linear-gradient(160deg,#FF9C3F,var(--word))}
+.door.q{background:linear-gradient(160deg,#17A386,var(--hifz))}
+.door.p{background:linear-gradient(160deg,#45627A,#2A4458)}
+.door .ico{font-size:46px;line-height:1}
+.door h2{font-size:30px;font-weight:800}
+.door p{margin:0;font-size:17px;opacity:.95;line-height:1.3}
+.door .pl{margin-top:auto;font-size:15px;font-weight:700}
+.prog{background:rgba(255,255,255,.25);border-radius:999px;height:14px;overflow:hidden}
+.prog i{display:block;height:100%;background:#fff;border-radius:999px}
+.wbadge{display:inline-flex;gap:4px;background:var(--bad-soft);color:var(--bad);border-radius:999px;padding:1px 10px;font-weight:800;font-size:14px}
+.door .wbadge{align-self:flex-start}
+.intro{color:var(--muted);font-size:17px;margin:-4px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.ucard{background:var(--card);border-radius:22px;padding:14px;text-align:left;box-shadow:0 4px 0 var(--line);display:flex;flex-direction:column;gap:4px;border-top:8px solid var(--c)}
+.ucard:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.ucard h3{font-size:21px;font-weight:800;color:var(--cd)}
+.ucard .en{font-size:15px;color:var(--muted);line-height:1.25}
+.mini{display:flex;gap:2px;margin-top:4px}
+.off{filter:grayscale(1);opacity:.25}
+.bar2{background:var(--sky2);border-radius:999px;height:10px;overflow:hidden;margin-top:4px}.bar2 i{display:block;height:100%;background:var(--c)}
+.steps{display:grid;gap:14px}
+.step{background:var(--card);border-radius:26px;padding:16px;display:grid;grid-template-columns:64px 1fr auto;gap:2px 14px;align-items:center;text-align:left;box-shadow:0 5px 0 var(--line);width:100%}
+.step:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.step .big{grid-row:span 2;width:64px;height:64px;border-radius:20px;background:var(--cs);display:grid;place-items:center;font-size:34px}
+.step h3{font-size:23px;font-weight:800}.step p{margin:0;color:var(--muted);font-size:16px;line-height:1.25}
+.step .n{grid-row:span 2;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;background:var(--sky2);color:var(--muted)}
+.step .n.done{background:var(--good);color:#fff}
+.weak{background:var(--bad-soft);border:3px solid #F5B5AF;border-radius:24px;padding:14px 16px}
+.weak .wh{font-weight:800;font-size:21px;color:#B23A32;display:flex;align-items:center;gap:8px}
+.weak .wh span{background:var(--bad);color:#fff;border-radius:999px;padding:0 10px;font-size:16px}
+.weak p{margin:2px 0 10px;color:#7A4A46;font-size:16px}
+.wlist{display:flex;flex-wrap:wrap;gap:6px}
+.wchip{background:#fff;border-radius:14px;padding:4px 10px;box-shadow:0 2px 0 #F0C6C1;font-size:15px;color:#7A2E28;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage{background:var(--card);border-radius:28px;padding:18px 16px;box-shadow:0 5px 0 var(--line)}
+.dots{display:flex;gap:6px;justify-content:center;margin:0 0 10px;flex-wrap:wrap}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dots i.c{background:var(--c)}.dots i.g{background:var(--good)}.dots i.b{background:var(--gold)}
+.count{text-align:center;color:var(--muted);font-weight:700;font-size:15px;margin:-4px 0 8px}
+.prompt{font-size:clamp(23px,5.6vw,30px);line-height:1.25;font-weight:700;margin:4px 0 14px;text-align:center}
+.say{display:flex;justify-content:center;margin-bottom:6px}
+.spk{width:56px;height:56px;border-radius:50%;background:var(--c);color:#fff;font-size:26px;display:grid;place-items:center;box-shadow:0 4px 0 var(--cd)}
+.spk:active{transform:translateY(3px);box-shadow:none}
+.bank{border:3px dashed var(--line);border-radius:16px;padding:6px 12px;font-size:18px;margin:0 0 12px;text-align:center;color:var(--muted)}
+.bank b{color:var(--ink)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;background:var(--sky);border-radius:20px;padding:10px 14px;min-height:62px;font-size:21px;font-weight:600;border:4px solid transparent;box-shadow:0 4px 0 var(--line)}
+.opt .L{flex:none;width:42px;height:42px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800}
+.opt[aria-pressed=true]{border-color:var(--c)}
+.opt.ok{border-color:var(--good);background:var(--good-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt.key{border-color:var(--good);background:var(--good-soft)}
+.ans{background:var(--good-soft);border-radius:20px;padding:12px 16px;font-size:22px;font-weight:700;text-align:center}
+.fb{margin:14px 0 0;font-size:19px;text-align:center}
+.src{color:var(--muted);font-size:14px;margin:12px 0 0;text-align:center}
+.big-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.btn{white-space:nowrap;border-radius:20px;padding:12px 22px;font-weight:800;font-size:20px;background:var(--c);color:#fff;box-shadow:0 5px 0 var(--cd);min-height:52px}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--cd)}
+.btn.gold{background:var(--gold);color:#3A2A00;box-shadow:0 5px 0 #B98800}
+.btn.soft{background:var(--sky);color:var(--ink);box-shadow:0 5px 0 var(--line)}
+.end{text-align:center;padding:24px 16px}
+.end .trophy{font-size:80px;line-height:1}
+.end h2{font-size:34px;font-weight:800;margin-top:6px}
+.end .st{display:flex;justify-content:center;gap:6px;margin:10px 0}.end .st .star{width:52px;height:52px}
+.word{font-size:clamp(46px,14vw,72px);font-weight:800;text-align:center;color:var(--word-deep);letter-spacing:2px;margin:6px 0;min-height:1.3em}
+.ctx{text-align:center;color:var(--muted);font-size:18px;margin:0 0 6px;min-height:1.4em}
+.stepl{text-align:center;font-weight:800;font-size:22px;margin:4px 0}
+.pic{display:block;width:min(240px,66vw);height:auto;margin:0 auto 12px;color:var(--ink)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:2px solid var(--ink);border-radius:10px;overflow:hidden;margin:0 0 14px;font-size:12px;background:#fff}
+.cal div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:42px;padding:2px 3px;line-height:1.15}
+.cal .hd{background:var(--c);color:#fff;min-height:0;text-align:center;font-weight:700;padding:3px 0}
+.cal i{display:block;font-style:normal;font-size:10px;font-weight:700}
+.chart{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:15px}.chart caption{font-weight:800;text-align:left}.chart th,.chart td{border:2px solid var(--line);padding:6px;text-align:center}
+.votes{text-align:center;font-size:20px;margin-bottom:10px}.votes p{margin:2px 0}
+.day{background:var(--card);border-radius:22px;margin:0 0 14px;overflow:hidden;box-shadow:0 4px 0 var(--line)}
+.day.today{outline:4px solid var(--gold)}
+.dh{display:flex;align-items:baseline;gap:10px;padding:10px 16px;border-bottom:2px solid var(--line)}.dh h3{font-size:22px}.dh span{color:var(--muted);font-size:15px}.dh b{margin-left:auto;font-size:15px;color:var(--muted)}
+.task{display:flex;gap:12px;align-items:flex-start;padding:10px 16px;width:100%;text-align:left;border-top:1px solid var(--line)}
+.task:first-of-type{border-top:0}
+.box{flex:none;width:32px;height:32px;border:3px solid var(--muted);border-radius:10px;display:grid;place-items:center;font-weight:800}
+.task.done .box{background:var(--gold);border-color:var(--gold)}.task.done .tx{text-decoration:line-through;color:var(--muted)}
+.tag{display:inline-block;font-weight:700;font-size:13px;padding:0 8px;border-radius:99px;margin-right:6px;border:2px solid currentColor}
+.t-paper{color:#7a4d00}.t-app{color:var(--ss-deep)}.t-oral{color:#6b2fa3}.t-quran{color:var(--hifz-deep)}
+.tbl{width:100%;border-collapse:collapse;font-size:16px}.tbl td{padding:6px 4px;border-bottom:1px solid var(--line)}.tbl td:last-child{text-align:right;white-space:nowrap}
+textarea{width:100%;min-height:110px;font:14px/1.4 ui-monospace,monospace;border:2px solid var(--line);border-radius:14px;padding:10px;background:#fff;color:var(--ink)}
+.note{background:var(--card);border-radius:18px;padding:12px 14px;font-size:16px;margin:0 0 14px;box-shadow:0 3px 0 var(--line)}
+.credits{margin-top:24px;color:var(--muted);font-size:13px;line-height:1.5;text-align:center}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:16px;padding:10px 16px;font-size:16px;z-index:8;max-width:calc(100% - 32px)}
+canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:9;width:100%;height:100%}
+.shake{animation:shake .4s}@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="cf"></canvas>
+<div class="wrap" id="app"><p style="text-align:center;margin-top:40vh">Loading…</p></div>
+<div id="toastw"></div>
+<script>
+/* DoJahaan Study Bridge — CONTENT ONLY.
+   Claude reads homework photos and adds content here. The app (index.html) never needs rebuilding.
+   m: 1 = wrong on paper (starts on the practice list), 2 = left blank / not done, 0 = right on paper.
+   To add a subject later (Maths, ELA, Islamic Studies): subject(...), then unit(...), then mc/fill/match/oral. */
+(function(){
+const SB = window.SB = {
+  kids:[{id:'A',name:'Child A',grade:'Grade 1'},{id:'B',name:'Child B',grade:'pages not uploaded yet'}],
+  quranUrl:'https://shaheer463.github.io/dojahaan-hifz-bridge/',
+  updated:'Dec 1, 2026',
+  subjects:[], words:[], plan:[]
+};
+let S=null, U=null;
+function subject(id,name,kid,color,blurb){S={id,name,kid,color,blurb,units:[]};SB.subjects.push(S)}
+function unit(id,title,sub){U={id:S.id+'.'+id,title,sub,items:[]};S.units.push(U)}
+const add=o=>U.items.push(o);
+function mc(id,src,q,o,a,m=0,v=''){add({id,src,q,o,a,m,v,t:Array.isArray(a)?'multi':'mc'})}
+function oral(id,src,q,ans,m=0,v=''){add({id,src,q,ans,m,v,t:'oral'})}
+function match(id,src,words,clues,ans,m=[]){words.forEach((w,i)=>add({id:id+'_'+i,src,q:'Which one goes with “'+w+'”?',o:clues,a:ans[i],m:m[i]||0,v:'',t:'mc'}))}
+function fill(id,src,bank,rows,m=[]){rows.forEach(([s,w],i)=>add({id:id+'_'+i,src,q:s,o:bank,a:bank.indexOf(w),m:m[i]||0,v:'',t:'mc',bank:true}))}
+const TF=['True','False'];
+
+/* ===================== SOCIAL STUDIES · Child A ===================== */
+subject('ss','Social Studies','A','ss','Families, maps, land and water, good citizens.');
+
+unit('u1','Unit 1','Families · Getting around · Then and now');
+match('v1','SS Vocab Unit 1',['family','celebrate','holiday','transportation','address','rules'],['A special day.','Ways to move from place to place.','People who care for one another.','Directions for what to do.','The number and street name of a place.','To do something special for a happy event.'],[2,5,0,1,4,3],[2,2,2,2,2,2]);
+fill('v2','SS Vocab Unit 1',['chart','solve','problem','family','holiday','transportation'],[['I use a ___ to find information in rows.','chart'],['We take a bus. A bus is a kind of ___.','transportation'],['A ___ is something we need to work out.','problem'],['I ___ a problem when I find an answer.','solve'],['My ___ helps me learn and grow.','family'],['A ___ is a special day.','holiday']],[2,2,2,2,2,2]);
+const U1='Unit 1 classwork';
+mc('a1',U1+' p1','How do family members show care?',['Help each other','Hide each other’s things'],0);
+mc('a2',U1+' p1','Which event might a family celebrate?',['A broken pencil','A birthday'],1);
+mc('a3',U1+' p1','Which one is a kind of home?',['An apartment','A train'],0);
+match('a4',U1+' p1',['Holiday','Family reunion','Family rule'],['A direction to follow at home','A special day','A time for relatives to get together'],[1,2,0],[1,1,1]);
+oral('a5',U1+' p1','Name one special time a family might celebrate.','Any special day, like a birthday or a holiday.',2);
+mc('a6',U1+' p3','Which vehicle travels on tracks?',['A boat','A train'],1);
+mc('a7',U1+' p3','Which tool helped people wash clothes long ago?',['A washboard','A telephone'],0);
+mc('a8',U1+' p3','Which invention did Thomas Edison help develop?',['A light bulb','An airplane'],0);
+['bus','boat','airplane'].forEach((w,i)=>mc('a9'+i,U1+' p3',`Where does a ${w} travel?`,['Land','Water','Air'],i));
+mc('a10',U1+' p3','In 24 Oak Street, which part is the building number?',['24','Oak Street'],0,1);
+
+unit('u2a','Unit 2 · Part 1','Community · state · country · continent');
+match('v3','SS Vocab Unit 2',['community','city','neighbor','farm','state','country'],['A person who lives near you.','A part of a country.','A place where people live, work, and play.','A place where people grow crops or raise animals.','A land and the people who live there.','A big community.'],[2,5,0,3,1,4],[2,2,2,2,2,2]);
+fill('v4','SS Vocab Unit 2',['map','ocean','continent','weather','globe','season'],[['A ___ is a round model of Earth.','globe'],['A ___ shows where places are.','map'],['North America is a ___.','continent'],['An ___ is a large body of water.','ocean'],['The ___ tells us how things are outside.','weather'],['Winter is a ___.','season']],[2,2,2,2,2,2]);
+const U2='Unit 2 classwork';
+mc('b1',U2+' p5','Which continent includes the United States?',['Africa','North America'],1);
+mc('b2',U2+' p5','Which is a wide area of flat land?',['A plain','A mountain'],0);
+mc('b3',U2+' p5','Is an ocean land or water?',['Water','Land'],0);
+mc('b4',U2+' p5','Earth has ___ continents.',['7','50'],0);
+const L3='Our Country and Its Neighbors';
+mc('b5',L3,'Which country is above the United States?',['Canada','Mexico'],0,2);
+mc('b6',L3,'Which country is below the United States?',['Canada','Mexico'],1,1);
+match('b7','Where Do You Live? Q7',['State','Country','Continent','Planet'],['Earth','North America','Michigan','United States'],[2,3,1,0],[2,2,2,2]);
+oral('b8','Where Do You Live? Q8','Name or write your community.','Your town or city name. (Michigan is a state, not a community.)',2);
+
+unit('u2b','Unit 2 · Part 2','Land · water · map key · seasons · resources');
+match('v5','SS Vocab Unit 2 (Land, Water)',['lake','river','plain','hill','mountain','map key'],['A wide area of flat land.','Water that flows across land.','Very high land.','Water with land all around it.','A guide to the symbols on a map.','Land that rises above the land around it.'],[3,1,0,5,2,4],[2,2,2,2,2,2]);
+fill('v6','SS Vocab Unit 2 (Land, Water)',['symbols','resources','water','oil','plants','reuse'],[['The small pictures on a map are ___.','symbols'],['Air and water are natural ___.','resources'],['We drink ___ when we feel thirsty.','water'],['Apples and corn come from ___.','plants'],['People use ___ to make gasoline.','oil'],['When I use my bag again, I ___ it.','reuse']],[2,2,2,2,2,2]);
+mc('b9','Look at the Land','Which kind of land is flat?',['Plain','Mountain'],0);
+mc('b10','Look at the Land','Which is usually higher?',['Hill','Mountain'],1);
+oral('b11','Look at the Land','Write the name of one kind of land.','plain, hill or mountain',1);
+mc('b12','Using a Map Key','What does the barn symbol mean?',['Farm','Tree'],0);
+mc('b13','The Four Seasons','Which season is often the coldest?',['Summer','Winter'],1);
+mc('b14','Get Ready for the Weather','What helps you stay dry in the rain?',['Umbrella','Sandals'],0);
+mc('b15','Get Ready for the Weather','What helps you plan what to wear?',['Weather','Map key'],0);
+mc('b16','Resources from the Ground','Where do coal and oil come from?',['Under the ground','The sky'],0);
+mc('b17','Resources from the Ground','What is used to make gasoline?',['Leaves','Oil'],1);
+oral('b18','Resources from the Ground','Name one resource found under the ground.','coal or oil');
+mc('b19','Take Care of Our World','Which action saves water?',['Turn off the tap','Leave the tap on'],0);
+mc('b20','Take Care of Our World','Which action helps keep land clean?',['Drop litter','Pick up litter'],1);
+
+unit('u2t','Unit 2 · Review & Test','Unit Review · Review Practice 2 · Unit Test');
+const UR='Unit 2 Review';
+mc('c1',UR+' p1','Who is a neighbor?',['A person who lives nearby','A kind of map'],0);
+mc('c2',UR+' p1','Which shows what a place looks like from above?',['A map','A lunch box'],0);
+oral('c3',UR+' p1','Name a place in your community.','A place in your town, like a park, school or store. (Not "Michigan" — that is a state.)',1);
+mc('c4',UR+' p2','How many states are in the United States?',['7','50'],1,1);
+mc('c5',UR+' p2','Which one is our country?',['United States','Michigan'],0);
+oral('c6',UR+' p2','Copy the name of our state.','Michigan');
+mc('c7',UR+' p3','Which continent is our country in?',['North America','Africa'],0);
+mc('c8',UR+' p3','How many continents are on Earth?',['7','50'],0);
+mc('c9',UR+' p3','Tap the TWO countries next to the United States.',['Canada','Mexico','Australia'],[0,1]);
+mc('c10',UR+' p3','Is an ocean land or water?',['Land','Water'],1);
+mc('c11',UR+' p5','Which helps you stay dry on a rainy day?',['Umbrella','Sunglasses'],0);
+mc('c12',UR+' p6','Tap ALL the things people get from nature.',['air','plastic toy','water','plants'],[0,2,3]);
+mc('c13',UR+' p6','Where do we get coal and oil?',['Under the ground','In the sky'],0);
+mc('c14',UR+' p6','What helps save water?',['Leave the tap on','Turn off the tap'],1);
+oral('c15',UR+' p6','Name one way to keep land or water clean.','Put the garbage in the bin.');
+const RP='Review Practice 2';
+mc('d1',RP+' p1','Jay lives next door to Ana. What is Jay to Ana?',['A neighbor','A state'],0,2);
+fill('d2',RP+' p1',['state','country','50'],[['Michigan is a ___.','state'],['The United States is a ___.','country'],['The United States has ___ states.','50']],[2,2,2]);
+match('d3',RP+' p2',['Country','Continent','Planet'],['Earth','United States','North America'],[1,2,0],[2,2,2]);
+mc('d4',RP+' p2','Which two countries are next to the United States?',['Canada and Mexico','France and Spain'],0,2);
+mc('d5',RP+' p2','Earth has ___ continents.',['7','50'],0,2);
+mc('d6',RP+' p3','What does the green tree shape mean?',['A school','A tree'],1,2);
+mc('d7',RP+' p3','Which item helps on a rainy day?',['An umbrella','Sunglasses'],0,2);
+match('d8',RP+' p4',['Spring','Summer','Fall','Winter'],['Snow and sledding','Leaves change color','Flowers start to grow','Swimming on a hot day'],[2,3,1,0],[2,2,2,2]);
+mc('d9',RP+' p4','Tap THREE natural resources.',['water','plastic toy','air','plants'],[0,2,3],2);
+mc('d10',RP+' p4','Which resource is used to make gasoline?',['Oil','Leaves'],0,2);
+oral('d11',RP+' p4','Write one way to take care of nature.','Pick up litter, turn off the tap, or reuse a bag.',2);
+const UT='Unit 2 Test';
+mc('e1',UT+' p1','Which is a big community?',['City','Ocean'],0);
+mc('e2',UT+' p1','Who is a neighbor?',['Someone who lives near you','A river'],0);
+mc('e3',UT+' p1','Michigan is a ___',['Country','State'],1,1);
+mc('e4',UT+' p1','How many states are in the United States?',['50','7'],0);
+mc('e5',UT+' p2','What country is above the United States?',['Canada','Mexico'],0);
+mc('e6',UT+' p2','What country is below the United States?',['Canada','Mexico'],1);
+mc('e7',UT+' p2','What continent is the United States in?',['Europe','North America'],1,1);
+mc('e8',UT+' p2','A continent is a large area of ___',['Land','Water'],0,1);
+mc('e9',UT+' p2','How many continents are on Earth?',['50','7'],1);
+mc('e10',UT+' p3','What is a wide area of flat land?',['Plain','Mountain'],0);
+mc('e11',UT+' p3','What kind of water flows across land?',['Lake','River'],1,1);
+mc('e12',UT+' p4','What helps you stay dry in the rain?',['Umbrella','Sunglasses'],0);
+mc('e13',UT+' p4','Which is a natural resource?',['Water','Plastic toy'],0);
+mc('e14',UT+' p4','Which resource is used to make gasoline?',['Oil','Trees'],0,1);
+mc('e15',UT+' p4','Which action helps care for nature?',['Drop litter','Reuse a bag'],1);
+
+unit('u3','Unit 3','Getting along · laws · leaders · voting · symbols · good citizens');
+oral('f1','People Get Along p1','Name one group you belong to.','A family, a class or a team.');
+mc('f2','People Get Along p3','A family is a group.',TF,0);
+mc('f3','People Get Along p3','Sharing helps us get along.',TF,0);
+mc('f4','People Get Along p3','It is a good idea to grab a friend’s toy.',TF,1);
+mc('f5','People Get Along p3','People in a group make plans together.',TF,0);
+mc('f6','People Get Along p3','It is safe to run in the classroom.',TF,1);
+match('f7','People Get Along p3',['Listen','Share','Take turns','Follow a rule'],['Wait until it is your turn.','Do what the rule says.','Pay attention when others talk.','Let a friend use your crayons.'],[2,3,0,1],[2,2,2,2]);
+oral('f8','People Follow Laws p1','How does stopping at a red light help people?','When cars stop, it is safer for people to cross.',2);
+mc('f9','People Follow Laws p3','People must follow laws.',TF,0,2);
+mc('f10','People Follow Laws p3','Drivers should go through a red light.',TF,1,2);
+mc('f11','People Follow Laws p3','Laws help people get along.',TF,0,2);
+mc('f12','People Follow Laws p3','A crosswalk is a place to cross the street.',TF,0,2);
+mc('f13','People Follow Laws p3','Laws only help people who drive.',TF,1,2);
+match('f14','People Follow Laws p3',['Law','Red light','Crosswalk','Driver'],['A place to cross a street.','A person who drives a car.','A rule people must follow.','A signal that tells drivers to stop.'],[2,3,0,1],[2,2,2,2]);
+fill('f15','Leaders Fill in the Blanks',['mayor','leader','President','governor','teacher'],[['A ___ helps a group make plans.','leader'],['A ___ helps children learn in class.','teacher'],['A ___ helps run a city.','mayor'],['A ___ helps run a state.','governor'],['The ___ helps lead our country.','President']]);
+mc('f16','Leaders Help Others p4','What did Mary McLeod Bethune start?',['A school','A park'],0);
+oral('f17','Leaders Help Others p4','How does a leader at your school help you?','A teacher helps me learn.',1);
+fill('f18','Votes Fill in the Blanks',['fair','count','vote','choice','more'],[['To ___ means to make a choice.','vote'],['I pick tag. Tag is my ___.','choice'],['We ___ the votes to see how many there are.','count'],['One vote for each person is ___.','fair'],['Five votes are ___ than three votes.','more']]);
+oral('f19','Count the Class Votes','How many votes did soccer get?','5',0,'votes');
+oral('f20','Count the Class Votes','How many votes did tag get?','3',0,'votes');
+mc('f21','Count the Class Votes','Which game got more votes?',['Soccer','Tag'],0,0,'votes');
+oral('f22','Our Symbols p1','Name one U.S. symbol.','The flag, the bald eagle or the Liberty Bell.');
+mc('f23','Symbols True or False','The U.S. flag has 50 stars.',TF,0,2);
+mc('f24','Symbols True or False','The bald eagle is a U.S. symbol.',TF,0,2);
+mc('f25','Symbols True or False','Uncle Sam stands for a school.',TF,1,2);
+mc('f26','Symbols True or False','A pledge is a kind of bird.',TF,1,2);
+match('f27','Symbols Matching',['Uncle Sam','Statue of Liberty','Liberty Bell','Bald eagle'],['A bird.','A bell in Philadelphia.','A man in red, white, and blue.','A statue in New York Harbor.'],[2,3,1,0],[2,2,2,2]);
+mc('f28','Using a Calendar','July 4 is Independence Day. What day is July 4?',['Tuesday','Friday'],1,2,'jul');
+oral('f29','Using a Calendar','How many days are in July?','31',2,'jul');
+fill('f30','Good Citizens Fill in the Blanks',['army','end','help','citizen','soldiers'],[['A person who belongs to a country is a ___.','citizen'],['Good citizens ___ other people.','help'],['Nathan Hale served in the ___.','army'],['Frederick Douglass worked to ___ slavery.','end'],['Clara Barton helped hurt ___.','soldiers']],[2,2,2,2,2]);
+mc('f31','Good Citizens True or False','Good citizens help others.',TF,0,2);
+mc('f32','Good Citizens True or False','Nathan Hale started the American Red Cross.',TF,1,2);
+mc('f33','Good Citizens True or False','Clara Barton helped people who were hurt.',TF,0,2);
+mc('f34','Good Citizens True or False','Only adults are able to help their community.',TF,1,2);
+match('f35','Good Citizens Matching',['Clara Barton','Frederick Douglass','Nathan Hale','Eleanor Roosevelt'],['Served in the army.','Worked with Mary McLeod Bethune.','Started the American Red Cross.','Worked to end slavery.'],[2,3,0,1],[2,2,2,2]);
+mc('f36','I Help My Community','Which action helps a friend?',['Share your crayons.','Grab a toy.'],0,2);
+mc('f37','I Help My Community','Which action helps a park?',['Drop trash.','Pick up litter.'],1,2);
+oral('f38','I Help My Community','Write one thing you do to help.','Any helping job, like setting the table.',2);
+
+unit('mt','Midterm Reviews','Midterm Review 1 and 3 (Units 1–3)');
+fill('g1','SS Midterm Review 1 p1',['holiday','geography','group'],[['A class is a ___.','group'],['A special day is a ___.','holiday'],['Maps help us learn about ___.','geography']]);
+match('g2','SS Midterm Review 1 p1',['transportation','globe','law'],['A rule people must follow.','A way to travel.','A round model of Earth.'],[1,2,0]);
+mc('g3','SS Midterm Review 1 p2','Which is a way to help at home?',['Leave toys out','Set the table'],1);
+mc('g4','SS Midterm Review 1 p2','Where do people grow crops?',['On a farm','In a gym'],0);
+mc('g5','SS Midterm Review 1 p2','Who helps run a state?',['A mayor','A governor'],1,1);
+mc('g6','SS Midterm Review 1 p2','All families live in the same kind of home.',TF,1);
+mc('g7','SS Midterm Review 1 p2','Summer is a season.',TF,0);
+mc('g8','SS Midterm Review 1 p2','Taking turns helps a group get along.',TF,0);
+mc('g9','SS Midterm Review 1 p3','Who takes out the trash?',['Chris','Sara','Tim'],2,0,'chart');
+mc('g10','SS Midterm Review 1 p3','Who sets the table?',['Chris','Sara','Tim'],0,0,'chart');
+fill('g11','SS Midterm Review 3 p1',['vote','city','celebrate'],[['We ___ when we do something special for a holiday.','celebrate'],['A ___ is a place where many people live and work.','city'],['We ___ to choose a class game.','vote']]);
+match('g12','SS Midterm Review 3 p1',['chart','river','citizen'],['A person who belongs to a country.','A way to show information in rows.','Water that flows across land.'],[1,2,0]);
+mc('g13','SS Midterm Review 3 p2','Two kids want the same toy. What should they do?',['Take turns','Grab the toy'],0);
+mc('g14','SS Midterm Review 3 p2','Which has land all around it?',['A river','A lake'],1);
+mc('g15','SS Midterm Review 3 p2','What do the stars on the U.S. flag stand for?',['The states','The oceans'],0);
+mc('g16','SS Midterm Review 3 p2','Families may celebrate in different ways.',TF,0);
+mc('g17','SS Midterm Review 3 p2','A hill is a body of water.',TF,1);
+mc('g18','SS Midterm Review 3 p2','A teacher is a leader in class.',TF,0);
+mc('g19','SS Midterm Review 3 p3','What DAY of the week is Thanksgiving?',['25','Thursday'],1,1,'nov');
+mc('g20','SS Midterm Review 3 p3','What is the DATE of Amy’s birthday?',['21','Sunday'],0,1,'nov');
+oral('g21','SS Midterm Review 3 p4','Name something you ride in.','A car, a bus, a train, a boat or an airplane.',2);
+mc('g22','SS Midterm Review 3 p4','Which season is usually colder, summer or winter?',['Summer','Winter'],1,2);
+oral('g23','SS Midterm Review 3 p4','What do you do to help at home?','Any job, like setting the table or taking out the trash.',2);
+oral('g24','SS Midterm Review 3 p4','What bird is a symbol of our country?','The bald eagle',2);
+
+unit('rv','Big Review','Grade 1 Social Studies Review (46 questions)');
+const RV='SS Review';
+mc('h1',RV+' p1','How do family members help each other?',['Share jobs at home','Leave every job to one person'],0);
+mc('h2',RV+' p1','Which is a home?',['A bus stop','An apartment'],1);
+mc('h3',RV+' p1','What might a family celebrate?',['A new baby','A lost sock'],0);
+mc('h4',RV+' p1','Two children want the same toy. What should they do?',['Grab the toy','Take turns'],1);
+mc('h5',RV+' p1','How do most families wash clothes today?',['In a washing machine','On a washboard'],0);
+match('h6',RV+' p1',['Holiday','Transportation','Address'],['Ways people or things travel.','The number and street name of a home.','A special day people celebrate.'],[2,0,1]);
+match('h7',RV+' p2',['Globe','Geography','City','Farm','Lake'],['Learning about places and what they are like.','A place to grow crops or raise animals.','Water with land all around it.','A round model of Earth.','A large community.'],[3,0,4,1,2],[1,1,1,1,1]);
+mc('h8',RV+' p2','Michigan is a state. What is North America?',['A city','A continent'],1,1);
+mc('h9',RV+' p2','Where would you see a wide area of flat land?',['On a plain','On a mountain'],0);
+mc('h10',RV+' p2','What tells you what it is like outside?',['The weather','The map key'],0);
+mc('h11',RV+' p3','Which group learns together at school?',['A class','A family at home'],0);
+mc('h12',RV+' p3','What do drivers do at a red light?',['Keep going','Stop'],1);
+mc('h13',RV+' p3','Why do we vote to pick a class game?',['So each person gets a choice','So one person always picks'],0);
+mc('h14',RV+' p3','What do the 50 stars on the U.S. flag stand for?',['The states','The rivers'],0);
+mc('h15',RV+' p3','What is a pledge?',['A kind of map','A promise'],1,2);
+match('h16',RV+' p3',['Mayor','Governor','President','Citizen'],['Helps lead our country.','Helps run a city or town.','A person who belongs to a country.','Helps run a state.'],[1,3,0,2]);
+mc('h17',RV+' p4','Who sets the table?',['Chris','Sara','Tim'],0,0,'chart');
+mc('h18',RV+' p4','Who takes out the trash?',['Chris','Sara','Tim'],2,0,'chart');
+mc('h19',RV+' p4','What is Kim’s house number?',['10','Pine Street'],0,0,'house');
+mc('h20',RV+' p4','What is Kim’s street name?',['10','Pine Street'],1,0,'house');
+mc('h21',RV+' p5','What DAY of the week is Thanksgiving?',['25','Thursday'],1,1,'nov');
+mc('h22',RV+' p5','What is the DATE of Amy’s birthday?',['21','Sunday'],0,0,'nov');
+[['Family members help one another.',0],['Every family lives in the same kind of home.',1],['A bus is a kind of transportation.',0],['A river is a kind of mountain.',1],['A map key tells what map symbols mean.',0,1],['Winter and summer are seasons.',0],['Water is a natural resource.',0,1],['A governor helps run a city.',1],['Taking turns helps a group get along.',0],['The U.S. flag has ten stars.',1]].forEach(([s,a,m],i)=>mc('h3'+i,RV+' p6',s,TF,a,m||0));
+oral('h41',RV+' p6','How do you help at home?','Any job, like setting the table.',2);
+oral('h42',RV+' p6','Why do families need rules?','Rules keep us safe and help us get along.',2);
+oral('h43',RV+' p6','Where is the Statue of Liberty?','In New York Harbor.',2);
+
+/* ===================== SCIENCE · Child A ===================== */
+subject('sci','Science','A','sci','Body, senses, plants, animals, healthy food.');
+const SR='Science Midterm Review';
+unit('m1','Living Things & Senses','Midterm Review 1 · pages 1–2');
+mc('s1',SR+' p1','Arms, shoulders and the neck are parts of our ___',['head','body'],1);
+mc('s2',SR+' p1','We drink enough ___ to be healthy.',['air','water'],1);
+mc('s3',SR+' p1','Animals are ___ things.',['living','non-living'],0);
+mc('s4',SR+' p1','One of the biggest land animals is the ___',['bear','elephant'],1);
+mc('s5',SR+' p1','Flowers can come in only one colour.',TF,1);
+fill('s6',SR+' p1',['Lunch','Breakfast','Dinner'],[['We eat ___ in the morning.','Breakfast'],['We eat ___ in the afternoon.','Lunch'],['We eat ___ in the evening.','Dinner']]);
+fill('s7',SR+' p2',['see','feel','smell','hear','taste'],[['We use our eyes to ___.','see'],['We use our skin to ___.','feel'],['We use our nose to ___.','smell'],['We use our ears to ___.','hear'],['We use our tongue to ___.','taste']]);
+mc('s8',SR+' p2','Tap ALL the animals that live in the WATER.',['Whale','shark','owl','monkey'],[0,1]);
+mc('s9',SR+' p2','Tap ALL the animals that live on LAND.',['Water snail','cow','fox','squirrel'],[1,2,3]);
+mc('s10',SR+' p2','Tap ALL the animals that fly in the AIR.',['Lion','birds','fish','eagle'],[1,3]);
+
+unit('m2','Plants, Body & Food','Midterm Review 1 · pages 3–5');
+const PLANT=['stem','fruit','flower','leaf','root'];
+['flower','fruit','leaf','stem','root'].forEach((p,i)=>mc('s11'+i,SR+' p3','Name the part of the plant at the ★.',PLANT,PLANT.indexOf(p),0,'plant:'+p));
+mc('s12',SR+' p3','Living things need only air and water to stay alive.',TF,1);
+mc('s13',SR+' p3','Non-living things can have young.',TF,1,1);
+mc('s14',SR+' p3','Fish live on land.',TF,1);
+const BODY=['neck','ankle','elbow','shoulder','head','arm','waist','knee','hand','toe','finger','foot','leg'];
+const pick3=(p,i)=>{const o=[p,BODY[(i+4)%13],BODY[(i+7)%13]];const r=i%3;return r===0?o:r===1?[o[1],o[0],o[2]]:[o[1],o[2],o[0]]};
+BODY.forEach((p,i)=>{const o=pick3(p,i);mc('s15'+String.fromCharCode(97+i),SR+' p4','Name the body part at the ★.',o,o.indexOf(p),(p==='knee'||p==='leg')?1:0,'body:'+p)});
+mc('s16',SR+' p5','Food such as fish, ___ and ___ help us to grow.',['candy, milk','fruit, cheese','eggs, chicken','vegetables, rice'],2,1);
+mc('s17',SR+' p5','Fried chicken and french fries are ___ food. We should eat ___ of it.',['oily, less','oily, more','sweet, less','sweet, more'],0,1);
+mc('s18',SR+' p5','To avoid an accident, we should ___',['not talk when eating','touch something that is hot','keep all our toys on the floor','poke a spoon into a power socket'],0);
+
+/* ===================== SPELLING — every word misspelled on the pages =====================
+   [word, kid, sentence]. Words with n first: Child A often writes h for n. */
+SB.words=[
+ ['and','A','We grow plants and raise animals.'],['animals','A','A farm is a place where people raise animals.'],['plants','A','Apples and corn come from plants.'],
+ ['country','A','Michigan is a state, not a country.'],['dinner','A','We eat dinner in the evening.'],['neck','A','Arms, shoulders and the neck are parts of our body.'],
+ ['hand','A',''],['knee','A',''],['ankle','A',''],['finger','A',''],['not','A','We should not talk when eating.'],['when','A','We should not talk when eating.'],
+ ['eating','A','We should not talk when eating.'],['Michigan','A','Michigan is a state.'],['airplane','A','An airplane travels in the air.'],['my','A','My family helps me learn and grow.'],
+ ['bus','A','A bus is a kind of transportation.'],['bald eagle','A','The bald eagle is a U.S. symbol.'],['leader','A','A leader helps a group make plans.'],
+ ['teacher','A','A teacher helps children learn in class.'],['mayor','A','A mayor helps run a city.'],['governor','A','A governor helps run a state.'],
+ ['President','A','The President helps lead our country.'],['sweater','A',''],['they','A',''],['sick','A',''],['place','A','A farm is a place where people grow crops.'],
+ ['people','A','People must follow laws.'],['grow','A','A farm is a place where people grow crops.'],['raise','A','A place where people grow crops or raise animals.'],
+ ['put','A','Put the garbage in the bin.'],['garbage','A','Put the garbage in the bin.'],['celebrate','A','We celebrate when we do something special for a holiday.'],
+ ['group','A','A class is a group.'],['street','A','Kim lives on Pine Street.'],['library','A',''],['classroom','A',''],['breakfast','A','We eat breakfast in the morning.'],
+ ['smell','A','We use our nose to smell.'],['fruit','A','The apple on the plant is the fruit.'],['cheese','A','']
+];
+
+/* ===================== PARENT PLAN (this week) ===================== */
+SB.plan=[
+ {d:'2026-12-01',n:'Tue',l:'Dec 1',t:[['paper','Worksheet "Places: Small to Big", items 1–5. Circle it, then copy the SAME letter.'],['app','Science → Plants, Body & Food → Quiz'],['app','Spelling → Level 1'],['quran','Quran: current lesson']]},
+ {d:'2026-12-02',n:'Wed',l:'Dec 2',t:[['paper','Worksheet "Places: Small to Big", items 6–10'],['app','Social Studies → Unit 2 · Review & Test → Quiz'],['oral','Living or non-living? Grow, have young, die.'],['quran','Quran: current lesson + recent review']]},
+ {d:'2026-12-03',n:'Thu',l:'Dec 3',t:[['paper','Midterm Review 3 p4 (Q17–20, short written answers)'],['app','Due today (home screen)'],['app','Spelling → next level'],['quran','Quran: current lesson']]},
+ {d:'2026-12-04',n:'Fri',l:'Dec 4',t:[['app','Social Studies → Midterm Reviews → Quiz'],['app','Science → Living Things & Senses → Quiz'],['oral','Home → Community → State → Country → Continent → Earth'],['quran','Quran: recent review']]},
+ {d:'2026-12-05',n:'Sat',l:'Dec 5',t:[['app','20-min review: Due today, then Social Studies → Big Review'],['quran','Quran: old review']]},
+ {d:'2026-12-06',n:'Sun',l:'Dec 6',t:[['app','20-min review: Science fix-my-misses, Spelling'],['quran','Quran: old review']]}
+];
+})();
+
+</script>
+<script>
+const APP_VERSION = '1.0.0';
+{
+const SB = window.SB;
+const $ = (q,r=document)=>r.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)];
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const L6='ABCDEF', app=$('#app');
+const STAR=(on=true)=>`<svg class="star${on?'':' off'}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5L2.6 9.4l6.5-.8z" fill="#F4B400" stroke="#B98800" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
+const starRow=(n,max=3)=>`<div class="mini">${Array.from({length:max},(_,i)=>STAR(i<n)).join('')}</div>`;
+const LOGO=`<svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="djc"><circle cx="50" cy="50" r="48"/></clipPath><linearGradient id="djs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CDEBFA"/><stop offset="1" stop-color="#F3FAFE"/></linearGradient><linearGradient id="djv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FB8D6"/><stop offset="1" stop-color="#2D6E8E"/></linearGradient></defs><g clip-path="url(#djc)"><rect width="100" height="100" fill="url(#djs)"/><rect x="20" y="58" width="60" height="42" fill="url(#djv)"/><path d="M0 100V52l8-3 7 2 7-1 6 3 3 47z" fill="#2F6FD6"/><path d="M0 52l8-3 7 2 7-1 6 3v5l-6-2-7 1-7-2-8 3z" fill="#1D4C9E"/><path d="M100 100V52l-8-3-7 2-7-1-6 3-3 47z" fill="#1E9E5A"/><path d="M100 52l-8-3-7 2-7-1-6 3v5l6-2 7 1 7-2 8 3z" fill="#127040"/><path d="M30 59Q50 84 70 59" fill="none" stroke="#1B3140" stroke-width="4" stroke-linecap="round"/><g stroke="#1B3140" stroke-width="2.4" stroke-linecap="round"><path d="M37 56v11M43.5 56v15M50 56v16M56.5 56v15M63 56v11"/></g><rect x="24" y="51.5" width="52" height="5.5" rx="2" fill="#1B3140"/><g transform="translate(50 26)" fill="#F4B400"><rect x="-8" y="-8" width="16" height="16" rx="1"/><rect x="-8" y="-8" width="16" height="16" rx="1" transform="rotate(45)"/><circle r="4.5" fill="#FFF3C4"/></g></g><circle cx="50" cy="50" r="48" fill="none" stroke="#fff" stroke-width="3"/></svg>`;
+
+/* ---------- saved progress (this device, one profile per child) ---------- */
+const KEY='dsb.v1';
+let P; try{P=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!P||!P.k)P={kid:'A',k:{},plan:{}};
+SB.kids.forEach(k=>{P.k[k.id]=P.k[k.id]||{i:{},sp:{},log:[]}});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const K=()=>P.k[P.kid];
+const todayISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const addDays=(n)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const ist=id=>K().i[id]||{c:0,seen:0,right:0,box:0,due:''};
+const put=(id,s)=>{K().i[id]=s;save()};
+/* repetition ladder: miss → back tomorrow; right → 1, 3, 7 days */
+function mark(id,ok){const s=ist(id);s.seen++;if(ok){s.right++;s.box=Math.min(3,s.box+1);s.due=addDays([1,1,3,7][s.box])}else{s.box=0;s.due=addDays(1)}put(id,s)}
+const needs=it=>{const s=ist(it.id);return (s.seen&&s.box===0)||(it.m===1&&!s.right)};
+const isDue=it=>{const s=ist(it.id);return s.right>0&&s.box<3&&s.due&&s.due<=todayISO()};
+const learned=it=>ist(it.id).right>0;
+const mySubjects=()=>SB.subjects.filter(s=>s.kid===P.kid);
+const allItems=()=>mySubjects().flatMap(s=>s.units.flatMap(u=>u.items));
+const myWords=()=>SB.words.filter(w=>w[1]===P.kid);
+const unitStars=u=>{const it=u.items,c=it.every(x=>ist(x.id).c),l=it.every(learned),w=it.some(needs);return (c?1:0)+(l?1:0)+(l&&!w?1:0)};
+const LEVEL=9;
+const levels=()=>{const w=myWords();return Array.from({length:Math.ceil(w.length/LEVEL)},(_,i)=>w.slice(i*LEVEL,i*LEVEL+LEVEL))};
+const sp=w=>K().sp[w]||{ok:0,seen:0};
+const levelStars=L=>{const a=L.every(w=>sp(w[0]).seen),b=L.every(w=>sp(w[0]).ok>=1),c=L.every(w=>sp(w[0]).ok>=2);return (a?1:0)+(b?1:0)+(c?1:0)};
+const totalStars=()=>mySubjects().reduce((a,s)=>a+s.units.reduce((b,u)=>b+unitStars(u),0),0)+levels().reduce((a,L)=>a+levelStars(L),0);
+
+/* ---------- sound, effects ---------- */
+let voice=null;
+function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));voice=vs.find(v=>/Samantha|Google US English|Aria|Jenny|Natural/i.test(v.name))||vs.find(v=>/en-US/i.test(v.lang))||vs[0]||null}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(voice)u.voice=voice;u.lang=voice?voice.lang:'en-US';u.rate=.85;u.pitch=1.05;speechSynthesis.speak(u)}catch(e){}}
+const stopTalk=()=>{try{speechSynthesis.cancel()}catch(e){}};
+let actx;function tone(fs,d=.09){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();fs.forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+i*d;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.15,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d*1.8);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+d*2)})}catch(e){}}
+const ding=()=>tone([660,880,1175]),bonk=()=>tone([240,190],.12);
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=$('#cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#F4B400','#2F6FD6','#EE7D1E','#1E9E5A','#59B7E8'];const ps=Array.from({length:130},()=>({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*14,vy:Math.random()*-11-3,r:Math.random()*7+4,c:cols[Math.floor(Math.random()*5)],a:Math.random()*6}));let f=0;(function st(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.a+=.2;x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);x.restore()});if(++f<120)requestAnimationFrame(st);else x.clearRect(0,0,c.width,c.height)})()}
+function toast(t){$('#toastw').innerHTML=`<div class="toast">${esc(t)}</div>`;setTimeout(()=>$('#toastw').innerHTML='',3500)}
+
+/* ---------- pictures rebuilt from the pages ---------- */
+function calendar(m){const hd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];const C=m==='nov'?{name:'November',start:1,days:30,ev:{2:'Election Day',11:'Veterans Day',21:'Amy’s Birthday',25:'Thanksgiving Day'}}:{name:'July',start:2,days:31,ev:{4:'Independence Day'}};
+ let c=hd.map(h=>`<div class="hd">${h}</div>`).join('')+'<div></div>'.repeat(C.start);for(let n=1;n<=C.days;n++)c+=`<div>${n}${C.ev[n]?`<i>${C.ev[n]}</i>`:''}</div>`;const r=(C.start+C.days)%7;c+='<div></div>'.repeat(r?7-r:0);
+ return `<p style="margin:0 0 4px;font-weight:800">${C.name}</p><div class="cal">${c}</div>`}
+const CHART=`<table class="chart"><caption>Ways to Help at Home</caption><tr><th></th><th>Take out trash</th><th>Sweep floor</th><th>Set table</th></tr><tr><th>Chris</th><td></td><td></td><td>✕</td></tr><tr><th>Sara</th><td></td><td>✕</td><td></td></tr><tr><th>Tim</th><td>✕</td><td></td><td></td></tr></table>`;
+const VOTES=`<div class="votes"><p><b>Each dot is one vote.</b></p><p>Soccer ● ● ● ● ●</p><p>Tag ● ● ●</p></div>`;
+const HOUSE=`<svg viewBox="0 0 240 150" class="pic" role="img" aria-label="Kim's house, number 10, on Pine St"><rect x="95" y="60" width="120" height="80" fill="#fff" stroke="currentColor" stroke-width="3"/><path d="M85 62 155 18 225 62" fill="none" stroke="currentColor" stroke-width="3"/><text x="155" y="55" text-anchor="middle" font-size="22" font-weight="700" fill="currentColor">10</text><rect x="140" y="98" width="28" height="42" fill="none" stroke="currentColor" stroke-width="3"/><line x1="40" y1="140" x2="40" y2="90" stroke="currentColor" stroke-width="3"/><rect x="5" y="70" width="80" height="24" fill="#fff" stroke="currentColor" stroke-width="3"/><text x="45" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">PINE ST</text></svg>`;
+const MARK=(x,y)=>`<circle cx="${x}" cy="${y}" r="11" fill="#F4B400" stroke="#7a4d00" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" fill="#1B3140">★</text>`;
+const BODYPTS={head:[100,30],neck:[100,60],shoulder:[72,72],arm:[62,98],elbow:[56,122],hand:[52,160],finger:[50,178],waist:[100,140],leg:[86,190],knee:[86,215],ankle:[86,258],foot:[80,272],toe:[68,278]};
+const bodySVG=p=>`<svg viewBox="0 0 200 290" class="pic" role="img" aria-label="Body with a star"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="32" r="22"/><path d="M93 54v12M107 54v12"/><path d="M72 68h56l-6 74H78z"/><path d="M72 70 56 122 52 156M128 70 144 122 148 156"/><circle cx="52" cy="162" r="7"/><circle cx="148" cy="162" r="7"/><path d="M50 169v10M54 169v9M146 169v10M150 169v9"/><path d="M82 144 86 215 86 262M118 144 114 215 114 262"/><path d="M86 262 64 276h24M114 262 136 276h-24"/></g>${MARK(...BODYPTS[p])}</svg>`;
+const PLANTPTS={flower:[100,38],fruit:[62,108],leaf:[136,96],stem:[100,150],root:[100,222]};
+const plantSVG=p=>`<svg viewBox="0 0 200 250" class="pic" role="img" aria-label="Plant with a star"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="100" cy="38" r="9"/><circle cx="100" cy="20" r="10"/><circle cx="117" cy="32" r="10"/><circle cx="112" cy="52" r="10"/><circle cx="88" cy="52" r="10"/><circle cx="83" cy="32" r="10"/><path d="M100 60v140"/><path d="M100 110 76 108"/><circle cx="62" cy="108" r="14"/><path d="M100 104c10-22 36-26 50-16-12 18-34 22-50 16z"/><path d="M100 80c-12-14-30-14-40-6 10 12 28 12 40 6z"/><path d="M20 200h160" stroke-dasharray="6 5"/><path d="M100 200l-22 28M100 200l22 26M100 200v34M100 212l-34 10M100 212l34 12"/></g>${MARK(...PLANTPTS[p])}</svg>`;
+function visual(v){if(!v)return'';if(v==='nov'||v==='jul')return calendar(v);if(v==='chart')return CHART;if(v==='votes')return VOTES;if(v==='house')return HOUSE;if(v.startsWith('body:'))return bodySVG(v.slice(5));if(v.startsWith('plant:'))return plantSVG(v.slice(6));return''}
+const readText=it=>it.q.replace(/_{3}/g,'blank').replace('→','')+(it.o?'. '+it.o.map((o,i)=>L6[i]+', '+o).join('. '):'');
+const answerText=it=>it.t==='oral'?it.ans:it.t==='multi'?it.a.map(i=>L6[i]+': '+it.o[i]).join(' · '):L6[it.a]+': '+it.o[it.a];
+
+/* ---------- router ---------- */
+function header(title,sub,back){return `<div class="bar">${back?'<button class="back" id="back" aria-label="Back">‹</button>':''}<div class="crumb"><small>${esc(sub||'')}</small><b>${esc(title)}</b></div><div class="stars">${STAR()}<span>${totalStars()}</span></div></div>`}
+function show(html,back,cls=''){stopTalk();app.className='wrap '+cls;app.innerHTML=html;if(back){const b=$('#back');if(b)b.onclick=back}scrollTo(0,0)}
+
+/* ---------- HOME ---------- */
+function home(){
+ const kid=SB.kids.find(k=>k.id===P.kid), due=allItems().filter(it=>isDue(it)||needs(it));
+ const subj=mySubjects().map(s=>{const it=s.units.flatMap(u=>u.items),l=it.filter(learned).length,w=it.filter(needs).length,st=s.units.reduce((a,u)=>a+unitStars(u),0);
+  return `<button class="door ${s.color}" data-s="${s.id}"><span class="ico">${s.id==='ss'?'🗺️':s.id==='sci'?'🌱':'📘'}</span><h2>${esc(s.name)}</h2><p>${esc(s.blurb)}</p>${w?`<span class="wbadge">${w} to practice</span>`:''}<div class="pl">${l} of ${it.length} learned · ${st} of ${s.units.length*3} stars</div><div class="prog"><i style="width:${it.length?l/it.length*100:0}%"></i></div></button>`}).join('');
+ const L=levels(),ws=L.reduce((a,x)=>a+levelStars(x),0);
+ show(`<div class="hero">${LOGO}<h1>Study Bridge</h1><p>DoJahaan · homework and test practice</p>
+  <div class="kids">${SB.kids.map(k=>`<button class="kid${k.id===P.kid?' on':''}" data-k="${k.id}">${esc(k.name)} <small>${esc(k.grade)}</small></button>`).join('')}</div></div>
+  ${due.length?`<div class="due"><b>⏰ ${due.length} to practice today</b><p>Missed ones and ones due again (tomorrow, 3 days, 1 week).</p><button class="btn gold" id="goDue">Start</button></div>`:''}
+  <div class="doors">${subj}
+   ${L.length?`<button class="door w" id="goW"><span class="ico">✏️</span><h2>Spelling</h2><p>${myWords().length} words from your pages. Look, say, cover, write, check.</p><div class="pl">${ws} of ${L.length*3} stars</div><div class="prog"><i style="width:${ws/(L.length*3)*100}%"></i></div></button>`:''}
+   <a class="door q" href="${esc(SB.quranUrl)}" target="_blank" rel="noopener"><span class="ico">📖</span><h2>Quran</h2><p>Opens Hifz Bridge: listen, recite, ayah puzzle.</p><div class="pl">Daily: new lesson · recent review · old review</div></a>
+   <button class="door p" id="goP"><span class="ico">🧑‍🏫</span><h2>Parent</h2><p>This week's checklist, progress, backup.</p></button>
+  </div>
+  ${!mySubjects().length?`<p class="note">No school pages for ${esc(kid.name)} yet. Upload them to the Project and Claude will add them here.</p>`:''}
+  <p class="credits">Every question comes from the child's own school pages. Stars and progress are saved on this device. Content updated ${esc(SB.updated)}. Version ${APP_VERSION}.</p>`);
+ $$('[data-k]').forEach(b=>b.onclick=()=>{P.kid=b.dataset.k;save();home()});
+ $$('[data-s]').forEach(b=>b.onclick=()=>subjectHome(b.dataset.s));
+ const d=$('#goDue');if(d)d.onclick=()=>quiz(null,shuffle(due).sort((a,b)=>needs(b)-needs(a)).slice(0,10),'Due today',home);
+ const w=$('#goW');if(w)w.onclick=levelList;$('#goP').onclick=gate;
+}
+
+/* ---------- SUBJECT → UNITS ---------- */
+const subj=id=>SB.subjects.find(s=>s.id===id);
+function subjectHome(sid){const s=subj(sid);
+ show(header(s.name,'Home',true)+`<p class="intro">Pick a unit. Each one has 3 steps, and each step earns a star. A red badge means some questions still need practice.</p>
+ <div class="grid">${s.units.map(u=>{const l=u.items.filter(learned).length,w=u.items.filter(needs).length;return `<button class="ucard" data-u="${u.id}"><h3>${esc(u.title)}</h3><span class="en">${esc(u.sub)} · ${u.items.length} questions</span>${starRow(unitStars(u))}<div class="bar2"><i style="width:${l/u.items.length*100}%"></i></div>${w?`<span class="wbadge">${w} to practice</span>`:''}</button>`}).join('')}</div>`,home,s.color);
+ $$('.ucard').forEach(b=>b.onclick=()=>unitHome(sid,b.dataset.u))}
+function unitHome(sid,uid){const s=subj(sid),u=s.units.find(x=>x.id===uid),it=u.items;
+ const c=it.filter(x=>ist(x.id).c).length,l=it.filter(learned).length,wk=it.filter(needs);
+ const stp=(k,n,ico,t,d,done)=>`<button class="step" data-k="${k}"><span class="big">${ico}</span><h3>${n}. ${t}</h3><span class="n ${done?'done':''}">${done?STAR():n}</span><p>${d}</p></button>`;
+ show(header(u.title,s.name,true)+`<div class="steps">
+  ${stp('c',1,'👀','Learn cards',`See each question with its answer and hear it. ${c} of ${it.length} seen.`,c===it.length)}
+  ${stp('q',2,'🎯','Quiz',`10 at a time. Get every question right once to earn the star. ${l} of ${it.length} right.`,l===it.length)}
+  ${wk.length?`<div class="weak"><div class="wh">🔁 To practice <span>${wk.length}</span></div><p>Missed here or on the school page. Get each one right to clear it.</p><div class="wlist">${wk.slice(0,12).map(x=>`<span class="wchip">${esc(x.q.slice(0,38))}${x.q.length>38?'…':''}</span>`).join('')}${wk.length>12?`<span class="wchip">+${wk.length-12} more</span>`:''}</div></div>`:''}
+  ${stp('f',3,'🔁','Fix my misses',wk.length?'Clear the practice list to earn the last star.':(l===it.length?'All clear. MashaAllah!':'Unlocks after the quiz.'),l===it.length&&!wk.length)}
+ </div>`,()=>subjectHome(sid),s.color);
+ const back=()=>unitHome(sid,uid);
+ $$('.step').forEach(b=>b.onclick=()=>{const k=b.dataset.k;
+  if(k==='c')cards(it,u.title,back,s.color);
+  else if(k==='q'){const pool=it.slice().sort((a,b)=>pri(a)-pri(b));quiz(s.color,pool.slice(0,10),u.title,back)}
+  else{if(!wk.length){toast(l===it.length?'Nothing to fix. Great job!':'Do the quiz first.');return}quiz(s.color,shuffle(wk).slice(0,10),'Fix my misses',back)}})}
+const pri=it=>{const s=ist(it.id);let p=0;if(needs(it))p-=6;if(!s.right)p-=3;if(isDue(it))p-=2;if(s.box>=2)p+=3;return p+Math.random()*2};
+
+/* ---------- STEP 1: cards ---------- */
+function cards(items,title,back,cls){let i=Math.max(0,items.findIndex(x=>!ist(x.id).c));
+ /* try first: answer stays hidden until the child taps an answer or "Show answer". Nothing is scored here. */
+ const screen=()=>{const it=items[i];let open=false;
+  const isKey=k=>it.t==='multi'?it.a.includes(k):k===it.a;
+  const opts=it.t==='oral'?'':`<div class="opts">${it.o.map((o,k)=>`<button class="opt" data-i="${k}"><span class="L">${L6[k]}</span><span>${esc(o)}</span></button>`).join('')}</div>`;
+  show(header('Learn cards',title,true)+`<div class="stage" data-id="${esc(it.id)}"><p class="count">Card ${i+1} of ${items.length}</p>
+   <div class="say"><button class="spk" id="sp" aria-label="Hear it">🔊</button></div>${visual(it.v)}<p class="prompt">${esc(it.q)}</p>
+   <p class="count" id="hint">${it.t==='oral'?'Think of your answer. Then tap Show answer.':it.t==='multi'?'Which ones are right? Think, then tap Show answer.':'Which one is right? Tap it!'}</p>${opts}
+   <div id="ab"></div>
+   <div class="big-btns" id="sh"><button class="btn gold" id="show">👀 Show answer</button></div>
+   <p class="src">From: ${esc(it.src)}</p>
+   <div class="big-btns"><button class="btn soft" id="pv" ${i?'':'disabled style="opacity:.4"'}>‹ Back</button><button class="btn" id="nx" disabled style="opacity:.4">${i<items.length-1?'Next ›':'Done ✓'}</button></div></div>`,back,cls);
+  const btns=$$('.opt');
+  const reveal=(picked)=>{if(open)return;open=true;const s=ist(it.id);s.c=1;put(it.id,s);
+   btns.forEach((b,k)=>{b.disabled=true;if(isKey(k))b.classList.add('ok')});
+   let msg='';if(picked!=null){if(isKey(picked)){msg='<b style="color:var(--good)">Yes, that’s right!</b>';ding()}else{btns[picked].classList.add('no');msg='<b style="color:var(--bad)">Not this one.</b> The green one is right.';bonk()}}
+   $('#ab').innerHTML=(it.t==='oral'?`<div class="ans">${esc(it.ans)}</div>`:'')+(msg?`<p class="fb">${msg}</p>`:'');
+   $('#sh').remove();$('#hint').remove();const nx=$('#nx');nx.disabled=false;nx.style.opacity='';
+   speak('The answer is: '+answerText(it).replace(/^[A-F]: /,'').replace(/ · /g,', ').replace(/[A-F]: /g,''))};
+  btns.forEach(b=>b.onclick=()=>reveal(it.t==='multi'?null:+b.dataset.i));
+  $('#show').onclick=()=>reveal(null);
+  $('#sp').onclick=()=>speak(readText(it));speak(readText(it));
+  $('#pv').onclick=()=>{if(i){i--;screen()}};
+  $('#nx').onclick=()=>{if(!open)return;if(i<items.length-1){i++;screen()}else{toast('Cards done! Now try the Quiz.');back()}}};
+ screen()}
+
+/* ---------- STEP 2/3: quiz ---------- */
+function quiz(cls,qs,title,back){let i=0,score=0;const res=[];
+ const screen=()=>{const it=qs[i],multi=it.t==='multi';let done=false;
+  const dots=`<div class="dots">${qs.map((_,k)=>`<i class="${k<i?(res[k]?'g':'b'):k===i?'c':''}"></i>`).join('')}</div>`;
+  const body=it.t==='oral'?`<p class="note" style="text-align:center">Say it out loud or write it on paper. Then tap Show answer.</p><div class="big-btns"><button class="btn" id="show">Show answer</button></div><div id="ab"></div>`
+   :`${it.bank?`<p class="bank">Word bank: <b>${it.o.map(esc).join(' · ')}</b></p>`:''}${multi?'<p class="count">Tap every right one, then Check.</p>':''}
+    <div class="opts">${it.o.map((o,k)=>`<button class="opt" data-i="${k}" aria-pressed="false"><span class="L">${L6[k]}</span><span>${esc(o)}</span></button>`).join('')}</div>${multi?'<div class="big-btns"><button class="btn" id="chk">Check</button></div>':''}`;
+  show(header(title,'Quiz',true)+`<div class="stage" data-id="${esc(it.id)}">${dots}<div class="say"><button class="spk" id="sp" aria-label="Read it">🔊</button></div>${visual(it.v)}<p class="prompt">${esc(it.q)}</p>${body}<div id="fb"></div><p class="src">From: ${esc(it.src)}</p></div>`,back,cls||'');
+  $('#sp').onclick=()=>speak(readText(it));
+  const finish=(ok)=>{if(done)return;done=true;mark(it.id,ok);res[i]=ok;if(ok){score++;ding()}else bonk();
+   $('#fb').innerHTML=`<p class="fb">${ok?`<b style="color:var(--good)">Yes!</b>${it.t==='oral'?'':` On paper write <b>${it.t==='multi'?it.a.map(k=>L6[k]).join(' and '):L6[it.a]}</b>.`}`:`<b style="color:var(--bad)">Not yet.</b> The answer is <b>${esc(answerText(it))}</b>. It comes back tomorrow.`}</p><div class="big-btns"><button class="btn" id="nx">${i<qs.length-1?'Next ›':'Finish'}</button></div>`;
+   $('#nx').onclick=()=>{i++;i<qs.length?screen():end()}};
+  if(it.t==='oral'){$('#show').onclick=()=>{$('#show').parentNode.remove();$('#ab').innerHTML=`<div class="ans">${esc(it.ans)}</div><div class="big-btns"><button class="btn gold" id="y">⭐ I got it</button><button class="btn soft" id="n">🔁 Not yet</button></div>`;speak(it.ans);
+   $('#y').onclick=()=>{$('#ab .big-btns').remove();finish(true)};$('#n').onclick=()=>{$('#ab .big-btns').remove();finish(false)}};return}
+  const btns=$$('.opt');
+  if(multi){btns.forEach(b=>b.onclick=()=>{if(!done)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')});
+   $('#chk').onclick=()=>{const sel=btns.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>+b.dataset.i);const ok=sel.length===it.a.length&&it.a.every(k=>sel.includes(k));it.a.forEach(k=>btns[k].classList.add('ok'));sel.filter(k=>!it.a.includes(k)).forEach(k=>btns[k].classList.add('no'));$('#chk').parentNode.remove();finish(ok)}}
+  else btns.forEach(b=>b.onclick=()=>{if(done)return;const k=+b.dataset.i,ok=k===it.a;btns[it.a].classList.add('ok');if(!ok){b.classList.add('no','shake')}finish(ok)})};
+ const end=()=>{const n=qs.length,r=score/n,st=r>=.9?3:r>=.6?2:1;K().log.push({d:new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}),t:title,r:score,n});if(K().log.length>60)K().log=K().log.slice(-60);save();
+  const miss=qs.filter((_,k)=>!res[k]);
+  show(header(title,'Quiz',true)+`<div class="stage end"><div class="trophy">${st===3?'🏆':st===2?'🎉':'💪'}</div><h2>${st===3?'MashaAllah!':st===2?'Great job!':'Good practice!'}</h2><div class="st">${STAR(st>0)+STAR(st>1)+STAR(st>2)}</div>
+   <p style="color:var(--muted);margin:0">${score} of ${n} right${r>=.9?' — ready for the next round':''}</p>
+   ${miss.length?`<div class="weak" style="text-align:left;margin-top:14px"><div class="wh">🔁 Comes back tomorrow <span>${miss.length}</span></div><div class="wlist" style="margin-top:6px">${miss.map(x=>`<span class="wchip">${esc(x.q.slice(0,40))}</span>`).join('')}</div></div>`:''}
+   <div class="big-btns"><button class="btn" id="bk">Back</button></div></div>`,back,cls||'');
+  if(st===3)confetti();$('#bk').onclick=back};
+ if(!qs.length){toast('Nothing here right now.');back();return}
+ screen()}
+
+/* ---------- SPELLING ---------- */
+function levelList(){const L=levels();
+ show(header('Spelling','Home',true)+`<p class="intro">Every word here was misspelled on a school page. Have paper and a pencil ready.</p>
+ <div class="grid">${L.map((x,i)=>`<button class="ucard" data-l="${i}"><h3>Level ${i+1}</h3><span class="en">${x.map(w=>esc(w[0])).join(' · ')}</span>${starRow(levelStars(x))}</button>`).join('')}</div>`,home,'w');
+ $$('[data-l]').forEach(b=>b.onclick=()=>spell(+b.dataset.l))}
+function spell(li){const L=levels()[li];let i=0,good=0;
+ const screen=()=>{const w=L[i];
+  show(header(`Level ${li+1}`,'Spelling',true)+`<div class="stage"><div class="dots">${L.map((_,k)=>`<i class="${k<i?'g':k===i?'c':''}"></i>`).join('')}</div>
+   <p class="stepl" id="st">1. Look and say it</p><div class="say"><button class="spk" id="sp" aria-label="Say it">🔊</button></div>
+   <p class="word" id="wd">${esc(w[0])}</p><p class="ctx" id="cx">${esc(w[2])}</p>
+   <div class="big-btns" id="b"><button class="btn" id="go">2. Cover it</button></div></div>`,levelList,'w');
+  const talk=()=>speak(w[0]+(w[2]?'. '+w[2]:''));$('#sp').onclick=talk;talk();
+  const s=sp(w[0]);s.seen=1;K().sp[w[0]]=s;save();
+  $('#go').onclick=()=>{$('#wd').style.visibility='hidden';$('#cx').style.visibility='hidden';$('#st').textContent='3. Write it on your paper';$('#go').textContent='4. Check';
+   $('#go').onclick=()=>{$('#wd').style.visibility='visible';$('#cx').style.visibility='visible';$('#st').textContent='Is your word the same, letter by letter?';
+    $('#b').innerHTML='<button class="btn gold" id="y">⭐ Same</button><button class="btn soft" id="n">🔁 Write it 3 more times</button>';
+    const nx=ok=>{const s=sp(w[0]);if(ok){s.ok++;good++;ding()}else{s.ok=0;bonk()}K().sp[w[0]]=s;save();i++;i<L.length?screen():end()};
+    $('#y').onclick=()=>nx(true);$('#n').onclick=()=>nx(false)}}};
+ const end=()=>{show(header(`Level ${li+1}`,'Spelling',true)+`<div class="stage end"><div class="trophy">✏️</div><h2>${good===L.length?'All the same!':'Good practice!'}</h2><div class="st">${starRow(levelStars(L)).replace('mini','st')}</div><p style="color:var(--muted)">${good} of ${L.length} right. Do it again tomorrow to earn all 3 stars.</p><div class="big-btns"><button class="btn" id="bk">Back</button></div></div>`,levelList,'w');if(good===L.length)confetti();$('#bk').onclick=levelList};
+ screen()}
+
+/* ---------- grown-ups only (keeps kids out of Reset and the checklist) ---------- */
+function gate(){const a=6+Math.floor(Math.random()*4),b=6+Math.floor(Math.random()*4);
+ show(header('Grown-ups only','Home',true)+`<div class="stage" style="text-align:center"><p class="prompt">What is ${a} × ${b}?</p>
+  <input id="gi" inputmode="numeric" autocomplete="off" aria-label="Answer" style="font:inherit;font-size:28px;width:140px;text-align:center;border:3px solid var(--line);border-radius:16px;padding:8px">
+  <div class="big-btns"><button class="btn" id="gok">Open</button></div><p id="gm" class="count"></p></div>`,home,'p');
+ const go=()=>{if(+$('#gi').value===a*b)parent();else{$('#gm').textContent='Ask a grown-up to open this.';$('#gi').value=''}};
+ $('#gok').onclick=go;$('#gi').onkeydown=e=>{if(e.key==='Enter')go()}}
+
+/* ---------- PARENT ---------- */
+function parent(){const today=todayISO(),TAG={paper:'Paper',app:'App',oral:'Talk',quran:'Quran'};
+ const it=allItems(),k=K();
+ show(header('Parent','Home',true)+`<p class="note"><b>Tick as you go.</b> Paper = printed worksheet (answer key on its last page). App = this app, child alone. Talk = you ask out loud.</p>
+ ${SB.plan.map(d=>{const n=d.t.filter((_,j)=>P.plan[d.d+'#'+j]).length;return `<section class="day${d.d===today?' today':''}"><div class="dh"><h3>${d.n}</h3><span>${d.l}${d.d===today?' · today':''}</span><b>${n}/${d.t.length}</b></div>${d.t.map((t,j)=>{const key=d.d+'#'+j,on=!!P.plan[key];return `<button class="task${on?' done':''}" data-t="${key}"><span class="box">${on?'✓':''}</span><span class="tx"><span class="tag t-${t[0]}">${TAG[t[0]]}</span>${esc(t[1])}</span></button>`}).join('')}</section>`}).join('')}
+ <div class="stage" style="margin-top:6px"><h2 style="font-size:24px">${esc(SB.kids.find(x=>x.id===P.kid).name)} · progress</h2>
+  <table class="tbl"><tr><td>Questions right at least once</td><td>${it.filter(learned).length} of ${it.length}</td></tr><tr><td>On the practice list</td><td>${it.filter(needs).length}</td></tr><tr><td>Spelling words right twice in a row</td><td>${myWords().filter(w=>sp(w[0]).ok>=2).length} of ${myWords().length}</td></tr><tr><td>Stars</td><td>${totalStars()}</td></tr></table>
+  ${k.log.length?`<h3 style="margin:14px 0 4px">Last 5 games</h3><table class="tbl">${k.log.slice(-5).reverse().map(r=>`<tr><td>${esc(r.d)} · ${esc(r.t)}</td><td>${r.r}/${r.n}</td></tr>`).join('')}</table>`:''}
+  <h3 style="margin:16px 0 4px">Backup</h3><p style="margin:0 0 8px;color:var(--muted);font-size:15px">Progress lives on this device. Copy the backup text and keep it in a note; paste it on any device and tap Restore.</p>
+  <div class="big-btns" style="justify-content:flex-start;margin-top:0"><button class="btn soft" id="cp">Copy backup</button><button class="btn soft" id="rs">Restore</button><button class="btn soft" id="rz">Reset this child</button></div>
+  <textarea id="ta" aria-label="Backup text" placeholder="Paste a backup here, then tap Restore" style="margin-top:12px"></textarea><p id="msg" style="color:var(--muted);font-size:15px"></p></div>`,home,'p');
+ $$('[data-t]').forEach(b=>b.onclick=()=>{P.plan[b.dataset.t]=!P.plan[b.dataset.t];save();const y=scrollY;parent();scrollTo(0,y)});
+ const ta=$('#ta'),msg=t=>$('#msg').textContent=t;
+ $('#cp').onclick=async()=>{ta.value=JSON.stringify(P);try{await navigator.clipboard.writeText(ta.value);msg('Copied. Paste it into a note to keep it safe.')}catch(e){ta.select();msg('Select all the text above and copy it.')}};
+ $('#rs').onclick=()=>{try{const s=JSON.parse(ta.value);if(!s.k)throw 0;P=s;SB.kids.forEach(k=>{P.k[k.id]=P.k[k.id]||{i:{},sp:{},log:[]}});save();msg('Restored.')}catch(e){msg('That text is not a backup.')}};
+ let armed=false;$('#rz').onclick=e=>{if(!armed){armed=true;e.target.textContent='Tap again to reset';return}P.k[P.kid]={i:{},sp:{},log:[]};save();e.target.textContent='Reset done'}}
+
+home();
+}
+</script>
+</body>
+</html>
