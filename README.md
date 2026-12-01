@@ -9,4 +9,4 @@ Runs in any phone or tablet browser — no app store, no login. Progress is save
 Content lives in `data.js` only. New homework pages = add items to `data.js`; `index.html` is not rebuilt.
 `DoJahaan-Study-Bridge.html` is `index.html` with `data.js` inlined.
 
-v1.1.2 — open "name one…" questions now have one clear right answer. v1.1.1 — "Draw lines" door on the home screen; Science p6 picture matching added. v1.1.0 — "Draw lines" matching pages (drag or tap word → clue), exactly as on the paper. Speech only on 🔊. Content updated Dec 1, 2026.
+v1.2.0 — Islamic Studies added (Fiqh, Ahadith, Tarikh, Salih (AS) Questions, Aqaid, Adab). v1.1.2 — open "name one…" questions now have one clear right answer. v1.1.1 — "Draw lines" door on the home screen; Science p6 picture matching added. v1.1.0 — "Draw lines" matching pages (drag or tap word → clue), exactly as on the paper. Speech only on 🔊. Content updated Dec 1, 2026.

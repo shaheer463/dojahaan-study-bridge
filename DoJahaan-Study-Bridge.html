@@ -18,12 +18,14 @@
   --ss:#2F6FD6; --ss-deep:#1D4C9E; --ss-soft:#DCE8FB;
   --sci:#1E9E5A; --sci-deep:#127040; --sci-soft:#DCF5E6;
   --word:#EE7D1E; --word-deep:#A84F06; --word-soft:#FFEBD6;
+  --isl:#7A4FC4; --isl-deep:#53318F; --isl-soft:#EEE5FB;
   --hifz:#12836E; --hifz-deep:#0B5C4E;
   --gold:#F4B400; --gold-soft:#FFF3C4; --good:#1E9E5A; --good-soft:#DCF5E6; --bad:#E0534A; --bad-soft:#FDE3E1;
   --c:var(--ss); --cd:var(--ss-deep); --cs:var(--ss-soft);
   color-scheme:light;
 }
 .sci{--c:var(--sci);--cd:var(--sci-deep);--cs:var(--sci-soft)}
+.isl{--c:var(--isl);--cd:var(--isl-deep);--cs:var(--isl-soft)}
 .w{--c:var(--word);--cd:var(--word-deep);--cs:var(--word-soft)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -55,6 +57,7 @@ h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
 .door:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.15)}
 .door.ss{background:linear-gradient(160deg,#4C8BEA,var(--ss))}
 .door.sci{background:linear-gradient(160deg,#35BD74,var(--sci))}
+.door.isl{background:linear-gradient(160deg,#9670DA,var(--isl))}
 .door.w{background:linear-gradient(160deg,#FF9C3F,var(--word))}
 .door.q{background:linear-gradient(160deg,#17A386,var(--hifz))}
 .door.p{background:linear-gradient(160deg,#45627A,#2A4458)}
@@ -401,6 +404,109 @@ mc('s16',SR+' p5','Food such as fish, ___ and ___ help us to grow.',['candy, mil
 mc('s17',SR+' p5','Fried chicken and french fries are ___ food. We should eat ___ of it.',['oily, less','oily, more','sweet, less','sweet, more'],0,1);
 mc('s18',SR+' p5','To avoid an accident, we should ___',['not talk when eating','touch something that is hot','keep all our toys on the floor','poke a spoon into a power socket'],0);
 
+/* ===================== ISLAMIC STUDIES · Child A (weekend school midterm review) =====================
+   Pages: Midterm Key Words + Fiqh / Ahadith / Tarikh / Aqaid / Adab review sheets + "Salih (AS) Questions" classwork.
+   Write-in questions became one-clear-answer choices. Duas are in English letters as on the sheets; no Arabic retyped. */
+subject('isl','Islamic Studies','A','isl','Wudu, ahadith, Ad and Thamud, angels, Al-Ahad, manners.');
+const IF='Fiqh review', IH='Ahadith review', IT='Tarikh review', IS='Salih (AS) Questions', IA='Aqaid review', IB='Adab review';
+
+unit('fiqh','Fiqh · Wudu','Wudu, fard, sunan, nawaqid, makruhat');
+fill('i1',IF+' p1',['Wudu','Quran','Sins','Body','Salah','Nawaqid'],[
+ ['Wudu is preparing us for Salah by cleaning our ___.','Body'],
+ ['By doing wudu, ___ are washed away.','Sins'],
+ ['___ cannot be performed without wudu.','Salah'],
+ ['___ cannot be touched without wudu, but it is permissible to recite from memory.','Quran'],
+ ['___ is a type of worship which includes washing certain parts of the body.','Wudu'],
+ ['___: actions that break wudu.','Nawaqid']],[0,0,1,0,0,0]);
+match('i2',IF+' p2 · Match the following',['Nawaqid','Actions that are disliked','Sunan','Mustahabbat','Fard'],['Acts practised by Prophet Muhammad (SAW)','Compulsory (wudu is incomplete without it)','Actions by which wudu breaks','Good to do','Makruhat'],[2,4,0,3,1],[2,2,2,2,2]);
+[['Vomiting a mouthful breaks wudu.',0],['Passing wind does not break wudu.',1],['Wasting water while doing wudu is good.',1],['Passing urine or stool breaks wudu.',0,1],['Doing masah of the head is not fard.',1]]
+ .forEach(([q,a,m],i)=>mc('i3_'+i,IF+' p2 · True or False',q,TF,a,m||0));
+mc('i4',IF+' p3 · Pick the odd one',"Pick the odd one: Salah, Wudu, Istinja, Ghusl",['Salah','Wudu','Istinja','Ghusl'],0);
+[['Fard',0],['Sunnah',3],['Makruhat',0],['Nawaqid',2],['Mustahabbat',1]]
+ .forEach(([w,a],i)=>mc('i5_'+i,IF+' p3 · How many of each in wudu?','How many '+w+' are in wudu?',['4','5','8','13'],a,2));
+mc('i6',IF+' p4 Q1','Write the fard of wudu. (Tap ALL 4.)',['Wash the face','Wash both arms up to the elbows','Do masah of the head','Wash both feet up to the ankles','Say Bismillah','Brush with a siwak'],[0,1,2,3],1);
+mc('i7',IF+' p4 Q2','Write 4 Nawaqid (things that break wudu). Tap ALL that break wudu.',['Passing urine or stool','Passing wind','Vomiting a mouthful','Sleeping lying down','Drinking water','Smiling'],[0,1,2,3],2);
+mc('i8',IF+' p5 Q3','Which one is a Makruh (disliked) act in wudu?',['Wasting water','Saying Bismillah'],0,2);
+mc('i9',IF+' p5 Q4','By doing Mustahabbat of wudu, do you get more rewards?',['Yes','No'],0,2);
+mc('i10',IF+' p6 Q6','What are the three times we use water to gain taharah? (Tap ALL 3.)',['Wudu','Ghusl','Istinja','Salah'],[0,1,2],2);
+
+unit('had','Ahadith','Truth hadith · Salam hadith');
+fill('i11',IH+' · Fill in the blanks',['Peace','Lie','Rewards'],[
+ ["If you ___, people won't trust you.",'Lie'],
+ ['When we say "Assalamu alaykum", we are praying for ___ for the other person.','Peace'],
+ ['We get many ___ for saying Salam.','Rewards']],[2,2,2]);
+
+unit('tar','Tarikh · Ad and Thamud','Hud (AS) and Salih (AS)');
+fill('i12',IT+' p1 · Fill in the blanks',['Nuh (AS)','Ad','Hud'],[
+ ['Iram was one of the grandsons of ___.','Nuh (AS)'],
+ ['The ___ tribe were from the children of Iram.','Ad'],
+ ['The Prophet ___ (AS) was sent to the people of Ad.','Hud']],[2,2,2]);
+mc('i13',IT+' p1','The wind blew for ___ days and ___ nights.',['8 days and 7 nights','3 days and 3 nights','1 day and 1 night'],0,2);
+mc('i14',IT+' p1 Q1','How did Allah bless the people of Ad?',['They were rich and strong, with cattle, children and gardens.','They were poor and weak.'],0,2);
+match('i15',IT+' p3 · Match the following',['Iram','Ad','Thamud','Punishment of Thamud','Punishment of Ad'],['Hud (AS)','Grandson of Nuh (AS)','Salih (AS)','Rumbling sound and earth shaking','Strong wind blew'],[1,0,2,3,4],[2,2,2,2,2]);
+[['Thamud were a weak tribe.',1],['Ad were rich and blessed with cattle, children and gardens.',0],['People of Thamud wanted to kill Salih (AS).',0],['Ad and Thamud tribes prayed to idols.',0],['We should always remember the blessings of Allah and respect His signs.',0]]
+ .forEach(([q,a],i)=>mc('i16_'+i,IT+' p3–4 · True or False',q,TF,a,2));
+
+unit('sal','Salih (AS) Questions','Classwork · the story of Thamud');
+[['Who was the messenger of Thamud?',['Salih (AS)','Hud (AS)'],0],
+ ['Who were Thamud?',['They were from the children of Nuh (AS).','They were angels.'],0],
+ ['What did Thamud do?',['They worshipped idols.','They worshipped only Allah.'],0],
+ ['In what ways were Thamud blessed?',['They made houses from the mountains and had castles.','They had no homes.'],0],
+ ['What did Salih (AS) invite Thamud to do?',['Do not worship idols; worship only Allah.','Build more castles.'],0],
+ ['How did the disbelievers threaten Salih (AS)?',['They said they would kill him.','They said they would follow him.'],0],
+ ['What did Salih (AS) remind the people of Thamud?',['The favours Allah gave them; do not be ungrateful.','To eat more food.'],0],
+ ['What did Thamud call Salih (AS)?',['A liar and a fool.','A good friend.'],0],
+ ['What proof did Thamud ask for?',['Ask Allah to make a she-camel come out of a rock.','A strong wind.'],0],
+ ['What did Salih (AS) tell Thamud about the camel?',['Do not hurt the she-camel; it is a miracle of Allah.','You can hurt the camel.'],0],
+ ['Did the people of Thamud believe after the sign from Allah (SWT)?',['No, they did not believe.','Yes, they all believed.'],0],
+ ['What did Thamud plan to do to the camel?',['They planned to kill the she-camel.','They planned to feed it.'],0],
+ ['What did Salih (AS) inform Thamud after they killed the camel?',['The punishment will come in 3 days.','Nothing will happen.'],0,1],
+ ['What did Thamud plan to do to Salih (AS)?',['They planned to kill Salih (AS).','They planned to listen to him.'],0],
+ ['When did the punishment come?',['After 3 days.','After 3 years.'],0],
+ ['What was the punishment?',['A loud sound and an earthquake.','A big flood.'],0],
+ ['How should we behave when we go to the houses of those who were punished?',['Do not enter. If you enter, cry and be humble.','Laugh and play there.'],0],
+ ['One lesson from the story of Thamud:',['Always remember the blessings of Allah, and respect His signs.','Do not thank Allah.'],0]]
+ .forEach(([q,o,a,m],i)=>mc('i17_'+i,IS+' Q'+(i+1),q,o,a,m||0));
+
+unit('aq','Aqaid','Angels · articles of faith · Al-Ahad');
+match('i18',IA+' p1 · Match the angel names to their main duty',['Jibrail','Mikail','Izrail','Israfil','Munkar Nakir','Kiraman Katibin'],['Questioners in the grave','Angel of Death','Angel of climate','Blows the trumpet','Recording deeds','Revelation'],[5,2,1,3,0,4],[2,2,2,2,2,2]);
+mc('i19',IA+' p2 Q3','Write all the Articles of Faith. (Tap ALL of them.)',['Allah','His angels','His books','His messengers','The Last Day','Qadr (good and bad is from Allah)','Life after death','Idols'],[0,1,2,3,4,5,6],2);
+[['Shirk is the worst sin.',0],['We can see angels.',1],['Angels are made of clay.',1],['Allah is the One without mother or father.',0],['Allah does not need anything from us, but we need Him for everything.',0]]
+ .forEach(([q,a],i)=>mc('i20_'+i,IA+' p2 · True or False',q,TF,a,2));
+mc('i21',IA+' p3 Q1','Which one is an example of shirk?',['Praying to idols','Praying to Allah'],0,2);
+mc('i22',IA+' p3 Q2','What does Qadr mean?',['Everything, good and bad, happens by the will of Allah.','Things happen by luck.'],0,2);
+mc('i23',IA+' p4 Q3','Write 3 things about Allah’s creations, the Angels. (Tap ALL that are true.)',['Angels are made of light.','Angels always obey Allah.','We cannot see angels.','Angels are made of clay.'],[0,1,2],2);
+mc('i24',IA+' p4 Q4','Which of Allah’s names does Surah Ikhlas talk about?',['Al-Ahad (The One)','Ar-Rahman'],0,2);
+fill('i25','Al-Ahad · Fill in the blanks',['The One','Allah','no one','Shirk','after','forever'],[
+ ['Al-Ahad means ___.','The One'],
+ ['___ means to have partners joined together with something.','Shirk'],
+ ['___ gave us everything.','Allah'],
+ ['Allah is the first; there was ___ before Him.','no one'],
+ ['Allah is the first, the creation came ___.','after'],
+ ['Allah will remain ___.','forever']],[2,2,2,2,2,2]);
+
+unit('adab','Adab · Manners','Salam, sneezing, visiting, speaking');
+oral('i26',IB+' Oral Q1','What does "Assalamu alaykum wa rahmatullahi wa barakatuhu" mean?','May the peace, mercy and blessings of Allah be upon you.',2);
+oral('i27',IB+' Oral Q2','What do you say when you sneeze?','Alhamdulillah',2);
+oral('i28',IB+' Oral Q3','What do you say when you hear someone say Alhamdulillah after sneezing?','Yarhamukallah',2);
+oral('i29',IB+' Oral Q4','What does the one who sneezed say back?','Yahdikumullah wa yuslihu balakum',2);
+oral('i30',IB+' Oral Q5','How do you answer "Assalamu alaykum" (complete)?','Wa alaykumus salam wa rahmatullahi wa barakatuhu',2);
+fill('i31',IB+' · Five rights of a Muslim over another Muslim',['return the Salam','the sick','funeral','the invitation','the one who sneezes'],[
+ ['To ___.','return the Salam'],
+ ['To visit ___.','the sick'],
+ ['To attend / accompany the ___.','funeral'],
+ ['To accept ___.','the invitation'],
+ ['To respond to ___.','the one who sneezes']],[2,2,2,2,2]);
+[['Do not speak clearly.',1],['Raise your voice when speaking.',1],['When possible, smile while talking.',0],['Enter the house with your right foot.',0],['When you enter homes, do not say Salam.',1]]
+ .forEach(([q,a],i)=>mc('i32_'+i,IB+' · True or False',q,TF,a,2));
+fill('i33',IB+' · Fill in the blanks',['Listen','Salam','Permission','Never','Three','Shaytan'],[
+ ['Knock the door no more than ___ times.','Three'],
+ ['Say ___ upon entering a house.','Salam'],
+ ["Never enter another person's house or room without ___.",'Permission'],
+ ['___ say a word to hurt others.','Never'],
+ ['When someone speaks to you, ___ attentively.','Listen'],
+ ['Yawning comes from ___.','Shaytan']],[2,2,2,2,2,2]);
+
 /* ===================== SPELLING — every word misspelled on the pages =====================
    [word, kid, sentence]. Words with n first: Child A often writes h for n. */
 SB.words=[
@@ -414,23 +520,26 @@ SB.words=[
  ['people','A','People must follow laws.'],['grow','A','A farm is a place where people grow crops.'],['raise','A','A place where people grow crops or raise animals.'],
  ['put','A','Put the garbage in the bin.'],['garbage','A','Put the garbage in the bin.'],['celebrate','A','We celebrate when we do something special for a holiday.'],
  ['group','A','A class is a group.'],['street','A','Kim lives on Pine Street.'],['library','A',''],['classroom','A',''],['breakfast','A','We eat breakfast in the morning.'],
- ['smell','A','We use our nose to smell.'],['fruit','A','The apple on the plant is the fruit.'],['cheese','A','']
+ ['smell','A','We use our nose to smell.'],['fruit','A','The apple on the plant is the fruit.'],['cheese','A',''],
+ ['Quran','A','The Quran cannot be touched without wudu.'],['body','A','Wudu cleans our body.'],['believe','A','The people of Thamud did not believe.'],
+ ['killed','A','They killed the she-camel.'],['miracle','A','The she-camel was a miracle of Allah.'],['hurt','A','Do not hurt the she-camel.'],
+ ['liar','A','They called him a liar.'],['castles','A','Thamud had castles.'],['sounds','A','The punishment was a loud sound.'],['enter','A','Do not enter without permission.'],['should','A','We should remember the blessings of Allah.']
 ];
 
 /* ===================== PARENT PLAN (this week) ===================== */
 SB.plan=[
- {d:'2026-12-01',n:'Tue',l:'Dec 1',t:[['paper','Worksheet "Places: Small to Big", items 1–5. Circle it, then copy the SAME letter.'],['app','Science → Plants, Body & Food → Quiz'],['app','Spelling → Level 1'],['quran','Quran: current lesson']]},
- {d:'2026-12-02',n:'Wed',l:'Dec 2',t:[['paper','Worksheet "Places: Small to Big", items 6–10'],['app','Social Studies → Unit 2 · Review & Test → Quiz'],['oral','Living or non-living? Grow, have young, die.'],['quran','Quran: current lesson + recent review']]},
- {d:'2026-12-03',n:'Thu',l:'Dec 3',t:[['paper','Midterm Review 3 p4 (Q17–20, short written answers)'],['app','Due today (home screen)'],['app','Spelling → next level'],['quran','Quran: current lesson']]},
- {d:'2026-12-04',n:'Fri',l:'Dec 4',t:[['app','Social Studies → Midterm Reviews → Quiz'],['app','Science → Living Things & Senses → Quiz'],['oral','Home → Community → State → Country → Continent → Earth'],['quran','Quran: recent review']]},
- {d:'2026-12-05',n:'Sat',l:'Dec 5',t:[['app','20-min review: Due today, then Social Studies → Big Review'],['quran','Quran: old review']]},
- {d:'2026-12-06',n:'Sun',l:'Dec 6',t:[['app','20-min review: Science fix-my-misses, Spelling'],['quran','Quran: old review']]}
+ {d:'2026-12-01',n:'Tue',l:'Dec 1',t:[['paper','Worksheet "Places: Small to Big", items 1–5. Circle it, then copy the SAME letter.'],['app','Science → Plants, Body & Food → Quiz'],['app','Spelling → Level 1'],['quran','Quran: current lesson'],['app','Islamic Studies → Fiqh · Wudu → Learn cards, then Draw lines']]},
+ {d:'2026-12-02',n:'Wed',l:'Dec 2',t:[['paper','Worksheet "Places: Small to Big", items 6–10'],['app','Social Studies → Unit 2 · Review & Test → Quiz'],['oral','Living or non-living? Grow, have young, die.'],['quran','Quran: current lesson + recent review'],['app','Islamic Studies → Salih (AS) Questions → Quiz']]},
+ {d:'2026-12-03',n:'Thu',l:'Dec 3',t:[['paper','Midterm Review 3 p4 (Q17–20, short written answers)'],['app','Due today (home screen)'],['app','Spelling → next level'],['quran','Quran: current lesson'],['app','Islamic Studies → Aqaid → Draw lines (angels)']]},
+ {d:'2026-12-04',n:'Fri',l:'Dec 4',t:[['app','Social Studies → Midterm Reviews → Quiz'],['app','Science → Living Things & Senses → Quiz'],['oral','Home → Community → State → Country → Continent → Earth'],['quran','Quran: recent review'],['app','Islamic Studies → Adab · Manners → Quiz; say the sneezing duas out loud']]},
+ {d:'2026-12-05',n:'Sat',l:'Dec 5',t:[['app','20-min review: Due today, then Social Studies → Big Review'],['quran','Quran: old review'],['oral','Islamic Studies orals: truth + salam hadith with meaning, Iman-e-Mufassal']]},
+ {d:'2026-12-06',n:'Sun',l:'Dec 6',t:[['app','20-min review: Science fix-my-misses, Spelling'],['quran','Quran: old review'],['oral','Islamic Studies orals: Surah Ikhlas + meaning; show wudu the sunnah way']]}
 ];
 })();
 
 </script>
 <script>
-const APP_VERSION = '1.1.2';
+const APP_VERSION = '1.2.0';
 {
 const SB = window.SB;
 const $ = (q,r=document)=>r.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)];
@@ -502,7 +611,7 @@ function show(html,back,cls=''){stopTalk();onpointerup=null;onresize=null;app.cl
 function home(){
  const kid=SB.kids.find(k=>k.id===P.kid), due=allItems().filter(it=>isDue(it)||needs(it));
  const subj=mySubjects().map(s=>{const it=s.units.flatMap(u=>u.items),l=it.filter(learned).length,w=it.filter(needs).length,st=s.units.reduce((a,u)=>a+unitStars(u),0);
-  return `<button class="door ${s.color}" data-s="${s.id}"><span class="ico">${s.id==='ss'?'🗺️':s.id==='sci'?'🌱':'📘'}</span><h2>${esc(s.name)}</h2><p>${esc(s.blurb)}</p>${w?`<span class="wbadge">${w} to practice</span>`:''}<div class="pl">${l} of ${it.length} learned · ${st} of ${s.units.length*3} stars</div><div class="prog"><i style="width:${it.length?l/it.length*100:0}%"></i></div></button>`}).join('');
+  return `<button class="door ${s.color}" data-s="${s.id}"><span class="ico">${s.id==='ss'?'🗺️':s.id==='sci'?'🌱':s.id==='isl'?'🕌':'📘'}</span><h2>${esc(s.name)}</h2><p>${esc(s.blurb)}</p>${w?`<span class="wbadge">${w} to practice</span>`:''}<div class="pl">${l} of ${it.length} learned · ${st} of ${s.units.length*3} stars</div><div class="prog"><i style="width:${it.length?l/it.length*100:0}%"></i></div></button>`}).join('');
  const L=levels(),ws=L.reduce((a,x)=>a+levelStars(x),0);
  show(`<div class="hero">${LOGO}<h1>Study Bridge</h1><p>DoJahaan · homework and test practice</p>
   <div class="kids">${SB.kids.map(k=>`<button class="kid${k.id===P.kid?' on':''}" data-k="${k.id}">${esc(k.name)} <small>${esc(k.grade)}</small></button>`).join('')}</div></div>

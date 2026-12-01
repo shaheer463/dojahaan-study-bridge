@@ -18,12 +18,14 @@
   --ss:#2F6FD6; --ss-deep:#1D4C9E; --ss-soft:#DCE8FB;
   --sci:#1E9E5A; --sci-deep:#127040; --sci-soft:#DCF5E6;
   --word:#EE7D1E; --word-deep:#A84F06; --word-soft:#FFEBD6;
+  --isl:#7A4FC4; --isl-deep:#53318F; --isl-soft:#EEE5FB;
   --hifz:#12836E; --hifz-deep:#0B5C4E;
   --gold:#F4B400; --gold-soft:#FFF3C4; --good:#1E9E5A; --good-soft:#DCF5E6; --bad:#E0534A; --bad-soft:#FDE3E1;
   --c:var(--ss); --cd:var(--ss-deep); --cs:var(--ss-soft);
   color-scheme:light;
 }
 .sci{--c:var(--sci);--cd:var(--sci-deep);--cs:var(--sci-soft)}
+.isl{--c:var(--isl);--cd:var(--isl-deep);--cs:var(--isl-soft)}
 .w{--c:var(--word);--cd:var(--word-deep);--cs:var(--word-soft)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -55,6 +57,7 @@ h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
 .door:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.15)}
 .door.ss{background:linear-gradient(160deg,#4C8BEA,var(--ss))}
 .door.sci{background:linear-gradient(160deg,#35BD74,var(--sci))}
+.door.isl{background:linear-gradient(160deg,#9670DA,var(--isl))}
 .door.w{background:linear-gradient(160deg,#FF9C3F,var(--word))}
 .door.q{background:linear-gradient(160deg,#17A386,var(--hifz))}
 .door.p{background:linear-gradient(160deg,#45627A,#2A4458)}
@@ -160,7 +163,7 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:9;width:100%;height
 <div id="toastw"></div>
 <script src="data.js"></script>
 <script>
-const APP_VERSION = '1.1.2';
+const APP_VERSION = '1.2.0';
 {
 const SB = window.SB;
 const $ = (q,r=document)=>r.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)];
@@ -232,7 +235,7 @@ function show(html,back,cls=''){stopTalk();onpointerup=null;onresize=null;app.cl
 function home(){
  const kid=SB.kids.find(k=>k.id===P.kid), due=allItems().filter(it=>isDue(it)||needs(it));
  const subj=mySubjects().map(s=>{const it=s.units.flatMap(u=>u.items),l=it.filter(learned).length,w=it.filter(needs).length,st=s.units.reduce((a,u)=>a+unitStars(u),0);
-  return `<button class="door ${s.color}" data-s="${s.id}"><span class="ico">${s.id==='ss'?'🗺️':s.id==='sci'?'🌱':'📘'}</span><h2>${esc(s.name)}</h2><p>${esc(s.blurb)}</p>${w?`<span class="wbadge">${w} to practice</span>`:''}<div class="pl">${l} of ${it.length} learned · ${st} of ${s.units.length*3} stars</div><div class="prog"><i style="width:${it.length?l/it.length*100:0}%"></i></div></button>`}).join('');
+  return `<button class="door ${s.color}" data-s="${s.id}"><span class="ico">${s.id==='ss'?'🗺️':s.id==='sci'?'🌱':s.id==='isl'?'🕌':'📘'}</span><h2>${esc(s.name)}</h2><p>${esc(s.blurb)}</p>${w?`<span class="wbadge">${w} to practice</span>`:''}<div class="pl">${l} of ${it.length} learned · ${st} of ${s.units.length*3} stars</div><div class="prog"><i style="width:${it.length?l/it.length*100:0}%"></i></div></button>`}).join('');
  const L=levels(),ws=L.reduce((a,x)=>a+levelStars(x),0);
  show(`<div class="hero">${LOGO}<h1>Study Bridge</h1><p>DoJahaan · homework and test practice</p>
   <div class="kids">${SB.kids.map(k=>`<button class="kid${k.id===P.kid?' on':''}" data-k="${k.id}">${esc(k.name)} <small>${esc(k.grade)}</small></button>`).join('')}</div></div>
