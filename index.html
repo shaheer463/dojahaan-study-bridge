@@ -160,7 +160,7 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:9;width:100%;height
 <div id="toastw"></div>
 <script src="data.js"></script>
 <script>
-const APP_VERSION = '1.1.0';
+const APP_VERSION = '1.1.1';
 {
 const SB = window.SB;
 const $ = (q,r=document)=>r.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)];
@@ -239,6 +239,7 @@ function home(){
   ${due.length?`<div class="due"><b>⏰ ${due.length} to practice today</b><p>Missed ones and ones due again (tomorrow, 3 days, 1 week).</p><button class="btn gold" id="goDue">Start</button></div>`:''}
   <div class="doors">${subj}
    ${L.length?`<button class="door w" id="goW"><span class="ico">✏️</span><h2>Spelling</h2><p>${myWords().length} words from your pages. Look, say, cover, write, check.</p><div class="pl">${ws} of ${L.length*3} stars</div><div class="prog"><i style="width:${ws/(L.length*3)*100}%"></i></div></button>`:''}
+   ${allMatch().length?`<button class="door p" id="goM"><span class="ico">✏️</span><h2>Draw lines</h2><p>${allMatch().length} matching pages from your school papers. Drag from a word to its clue.</p></button>`:''}
    <a class="door q" href="${esc(SB.quranUrl)}" target="_blank" rel="noopener"><span class="ico">📖</span><h2>Quran</h2><p>Opens Hifz Bridge: listen, recite, ayah puzzle.</p><div class="pl">Daily: new lesson · recent review · old review</div></a>
    <button class="door p" id="goP"><span class="ico">🧑‍🏫</span><h2>Parent</h2><p>This week's checklist, progress, backup.</p></button>
   </div>
@@ -247,6 +248,7 @@ function home(){
  $$('[data-k]').forEach(b=>b.onclick=()=>{P.kid=b.dataset.k;save();home()});
  $$('[data-s]').forEach(b=>b.onclick=()=>subjectHome(b.dataset.s));
  const d=$('#goDue');if(d)d.onclick=()=>quiz(null,shuffle(due).sort((a,b)=>needs(b)-needs(a)).slice(0,10),'Due today',home);
+ const gm=$('#goM');if(gm)gm.onclick=matchList;
  const w=$('#goW');if(w)w.onclick=levelList;$('#goP').onclick=gate;
 }
 
@@ -262,8 +264,8 @@ function unitHome(sid,uid){const s=subj(sid),u=s.units.find(x=>x.id===uid),it=u.
  show(header(u.title,s.name,true)+`<div class="steps">
   ${stp('c',1,'👀','Learn cards',`See each question with its answer and hear it. ${c} of ${it.length} seen.`,c===it.length)}
   ${stp('q',2,'🎯','Quiz',`10 at a time. Get every question right once to earn the star. ${l} of ${it.length} right.`,l===it.length)}
-  ${wk.length?`<div class="weak"><div class="wh">🔁 To practice <span>${wk.length}</span></div><p>Missed here or on the school page. Get each one right to clear it.</p><div class="wlist">${wk.slice(0,12).map(x=>`<span class="wchip">${esc(x.q.slice(0,38))}${x.q.length>38?'…':''}</span>`).join('')}${wk.length>12?`<span class="wchip">+${wk.length-12} more</span>`:''}</div></div>`:''}
   ${u.match?stp('m',3,'✏️','Draw lines',`Match like on the paper: drag from a word to its clue. ${u.match.length} page${u.match.length>1?'s':''}.`,u.match.every(g=>g.words.every((_,k)=>learned({id:g.id+'_'+k})))):''}
+  ${wk.length?`<div class="weak"><div class="wh">🔁 To practice <span>${wk.length}</span></div><p>Missed here or on the school page. Get each one right to clear it.</p><div class="wlist">${wk.slice(0,12).map(x=>`<span class="wchip">${esc(x.q.slice(0,38))}${x.q.length>38?'…':''}</span>`).join('')}${wk.length>12?`<span class="wchip">+${wk.length-12} more</span>`:''}</div></div>`:''}
   ${stp('f',u.match?4:3,'🔁','Fix my misses',wk.length?'Clear the practice list to earn the last star.':(l===it.length?'All clear. MashaAllah!':'Unlocks after the quiz.'),l===it.length&&!wk.length)}
  </div>`,()=>subjectHome(sid),s.color);
  const back=()=>unitHome(sid,uid);
@@ -276,6 +278,12 @@ const pri=it=>{const s=ist(it.id);let p=0;if(needs(it))p-=6;if(!s.right)p-=3;if(
 
 
 /* ---------- DRAW LINES: matching exactly as on the paper ---------- */
+const allMatch=()=>mySubjects().flatMap(s=>s.units.flatMap(u=>(u.match||[]).map(g=>({g,s,u}))));
+const matchDone=g=>g.words.every((_,k)=>learned({id:g.id+'_'+k}));
+function matchList(){const M=allMatch();
+ show(header('Draw lines','Home',true)+`<p class="intro">Matching pages from the school papers, exactly as printed. A star means every line was right once.</p>
+ <div class="grid">${M.map((x,i)=>`<button class="ucard" data-m="${i}"><h3>${esc(x.g.src)}</h3><span class="en">${esc(x.s.name)} · ${esc(x.u.title)} · ${x.g.words.length} lines</span>${starRow(matchDone(x.g)?1:0,1)}</button>`).join('')}</div>`,home);
+ $$('[data-m]').forEach(b=>b.onclick=()=>lines(M.map(x=>x.g),+b.dataset.m,'Draw lines',matchList))}
 function lines(groups,gi,title,back,cls){const g=groups[gi],n=g.words.length,link=new Array(n).fill(-1);let checked=false,sel=-1,drag=null;
  show(header('Draw lines',title,true)+`<div class="stage"><p class="count">${groups.length>1?`Page ${gi+1} of ${groups.length} · `:''}${esc(g.src)}</p>
   <p class="note" style="text-align:center;margin:2px 0">Drag from a word to its clue, or tap a word then its clue.</p>

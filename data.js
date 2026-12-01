@@ -212,7 +212,7 @@ oral('h43',RV+' p6','Where is the Statue of Liberty?','In New York Harbor.',2);
 /* ===================== SCIENCE · Child A ===================== */
 subject('sci','Science','A','sci','Body, senses, plants, animals, healthy food.');
 const SR='Science Midterm Review';
-unit('m1','Living Things & Senses','Midterm Review 1 · pages 1–2');
+unit('m1','Living Things & Senses','Midterm Review 1 · pages 1, 2 and 6');
 mc('s1',SR+' p1','Arms, shoulders and the neck are parts of our ___',['head','body'],1);
 mc('s2',SR+' p1','We drink enough ___ to be healthy.',['air','water'],1);
 mc('s3',SR+' p1','Animals are ___ things.',['living','non-living'],0);
@@ -223,6 +223,7 @@ fill('s7',SR+' p2',['see','feel','smell','hear','taste'],[['We use our eyes to _
 mc('s8',SR+' p2','Tap ALL the animals that live in the WATER.',['Whale','shark','owl','monkey'],[0,1]);
 mc('s9',SR+' p2','Tap ALL the animals that live on LAND.',['Water snail','cow','fox','squirrel'],[1,2,3]);
 mc('s10',SR+' p2','Tap ALL the animals that fly in the AIR.',['Lion','birds','fish','eagle'],[1,3]);
+match('s19',SR+' p6 · Match each picture to what living things can do',['👧 Girl holding her baby photo','⚽ Boy kicking a ball','🐦 Bird lying still in a cage','🐘 Mother elephant and baby'],['Living things can die.','Living things can grow and change.','Living things can have young.','Living things can respond to changes.'],[1,3,0,2]);
 
 unit('m2','Plants, Body & Food','Midterm Review 1 · pages 3–5');
 const PLANT=['stem','fruit','flower','leaf','root'];
