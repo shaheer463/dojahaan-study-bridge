@@ -9,4 +9,4 @@ Runs in any phone or tablet browser — no app store, no login. Progress is save
 Content lives in `data.js` only. New homework pages = add items to `data.js`; `index.html` is not rebuilt.
 `DoJahaan-Study-Bridge.html` is `index.html` with `data.js` inlined.
 
-v1.0.0 — content updated Dec 1, 2026.
+v1.0.1 — speech only plays when 🔊 is tapped. Content updated Dec 1, 2026.
