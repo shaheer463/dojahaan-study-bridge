@@ -145,6 +145,13 @@ textarea{width:100%;min-height:110px;font:14px/1.4 ui-monospace,monospace;border
 canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:9;width:100%;height:100%}
 .shake{animation:shake .4s}@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.mboard{position:relative;display:grid;grid-template-columns:38% 1fr 52%;row-gap:8px;user-select:none;-webkit-user-select:none;margin:8px 0 14px}
+.mboard svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mw,.mc{display:flex;align-items:center;gap:6px;background:var(--sky);border-radius:14px;padding:5px 8px;min-height:46px;font-size:17px;font-weight:700;line-height:1.2;border:3px solid transparent;overflow-wrap:anywhere}
+.mw{grid-column:1;justify-content:space-between;touch-action:none;cursor:grab;overflow-wrap:normal;hyphens:auto;-webkit-hyphens:auto;font-size:16px}.mc{grid-column:3;font-size:15px;font-weight:600}
+.mw.sel{border-color:var(--gold)}
+.dot{flex:none;width:18px;height:18px;border-radius:50%;background:var(--ink)}
+.mfb{text-align:center;font-weight:800;min-height:26px;margin:4px 0}
 </style>
 </head>
 <body>
@@ -155,6 +162,7 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:9;width:100%;height
 /* DoJahaan Study Bridge — CONTENT ONLY.
    Claude reads homework photos and adds content here. The app (index.html) never needs rebuilding.
    m: 1 = wrong on paper (starts on the practice list), 2 = left blank / not done, 0 = right on paper.
+   match(...) also shows as a "Draw lines" page, exactly as on paper.
    To add a subject later (Maths, ELA, Islamic Studies): subject(...), then unit(...), then mc/fill/match/oral. */
 (function(){
 const SB = window.SB = {
@@ -169,7 +177,7 @@ function unit(id,title,sub){U={id:S.id+'.'+id,title,sub,items:[]};S.units.push(U
 const add=o=>U.items.push(o);
 function mc(id,src,q,o,a,m=0,v=''){add({id,src,q,o,a,m,v,t:Array.isArray(a)?'multi':'mc'})}
 function oral(id,src,q,ans,m=0,v=''){add({id,src,q,ans,m,v,t:'oral'})}
-function match(id,src,words,clues,ans,m=[]){words.forEach((w,i)=>add({id:id+'_'+i,src,q:'Which one goes with “'+w+'”?',o:clues,a:ans[i],m:m[i]||0,v:'',t:'mc'}))}
+function match(id,src,words,clues,ans,m=[]){(U.match=U.match||[]).push({id,src,words,clues,ans});words.forEach((w,i)=>add({id:id+'_'+i,src,q:'Which one goes with “'+w+'”?',o:clues,a:ans[i],m:m[i]||0,v:'',t:'mc'}))}
 function fill(id,src,bank,rows,m=[]){rows.forEach(([s,w],i)=>add({id:id+'_'+i,src,q:s,o:bank,a:bank.indexOf(w),m:m[i]||0,v:'',t:'mc',bank:true}))}
 const TF=['True','False'];
 
@@ -419,7 +427,7 @@ SB.plan=[
 
 </script>
 <script>
-const APP_VERSION = '1.0.1';
+const APP_VERSION = '1.1.0';
 {
 const SB = window.SB;
 const $ = (q,r=document)=>r.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)];
@@ -485,7 +493,7 @@ const answerText=it=>it.t==='oral'?it.ans:it.t==='multi'?it.a.map(i=>L6[i]+': '+
 
 /* ---------- router ---------- */
 function header(title,sub,back){return `<div class="bar">${back?'<button class="back" id="back" aria-label="Back">‹</button>':''}<div class="crumb"><small>${esc(sub||'')}</small><b>${esc(title)}</b></div><div class="stars">${STAR()}<span>${totalStars()}</span></div></div>`}
-function show(html,back,cls=''){stopTalk();app.className='wrap '+cls;app.innerHTML=html;if(back){const b=$('#back');if(b)b.onclick=back}scrollTo(0,0)}
+function show(html,back,cls=''){stopTalk();onpointerup=null;onresize=null;app.className='wrap '+cls;app.innerHTML=html;if(back){const b=$('#back');if(b)b.onclick=back}scrollTo(0,0)}
 
 /* ---------- HOME ---------- */
 function home(){
@@ -512,7 +520,7 @@ function home(){
 /* ---------- SUBJECT → UNITS ---------- */
 const subj=id=>SB.subjects.find(s=>s.id===id);
 function subjectHome(sid){const s=subj(sid);
- show(header(s.name,'Home',true)+`<p class="intro">Pick a unit. Each one has 3 steps, and each step earns a star. A red badge means some questions still need practice.</p>
+ show(header(s.name,'Home',true)+`<p class="intro">Pick a unit. Learn cards, Quiz and Fix my misses each earn a star. A red badge means some questions still need practice.</p>
  <div class="grid">${s.units.map(u=>{const l=u.items.filter(learned).length,w=u.items.filter(needs).length;return `<button class="ucard" data-u="${u.id}"><h3>${esc(u.title)}</h3><span class="en">${esc(u.sub)} · ${u.items.length} questions</span>${starRow(unitStars(u))}<div class="bar2"><i style="width:${l/u.items.length*100}%"></i></div>${w?`<span class="wbadge">${w} to practice</span>`:''}</button>`}).join('')}</div>`,home,s.color);
  $$('.ucard').forEach(b=>b.onclick=()=>unitHome(sid,b.dataset.u))}
 function unitHome(sid,uid){const s=subj(sid),u=s.units.find(x=>x.id===uid),it=u.items;
@@ -522,15 +530,45 @@ function unitHome(sid,uid){const s=subj(sid),u=s.units.find(x=>x.id===uid),it=u.
   ${stp('c',1,'👀','Learn cards',`See each question with its answer and hear it. ${c} of ${it.length} seen.`,c===it.length)}
   ${stp('q',2,'🎯','Quiz',`10 at a time. Get every question right once to earn the star. ${l} of ${it.length} right.`,l===it.length)}
   ${wk.length?`<div class="weak"><div class="wh">🔁 To practice <span>${wk.length}</span></div><p>Missed here or on the school page. Get each one right to clear it.</p><div class="wlist">${wk.slice(0,12).map(x=>`<span class="wchip">${esc(x.q.slice(0,38))}${x.q.length>38?'…':''}</span>`).join('')}${wk.length>12?`<span class="wchip">+${wk.length-12} more</span>`:''}</div></div>`:''}
-  ${stp('f',3,'🔁','Fix my misses',wk.length?'Clear the practice list to earn the last star.':(l===it.length?'All clear. MashaAllah!':'Unlocks after the quiz.'),l===it.length&&!wk.length)}
+  ${u.match?stp('m',3,'✏️','Draw lines',`Match like on the paper: drag from a word to its clue. ${u.match.length} page${u.match.length>1?'s':''}.`,u.match.every(g=>g.words.every((_,k)=>learned({id:g.id+'_'+k})))):''}
+  ${stp('f',u.match?4:3,'🔁','Fix my misses',wk.length?'Clear the practice list to earn the last star.':(l===it.length?'All clear. MashaAllah!':'Unlocks after the quiz.'),l===it.length&&!wk.length)}
  </div>`,()=>subjectHome(sid),s.color);
  const back=()=>unitHome(sid,uid);
  $$('.step').forEach(b=>b.onclick=()=>{const k=b.dataset.k;
   if(k==='c')cards(it,u.title,back,s.color);
+  else if(k==='m')lines(u.match,0,u.title,back,s.color);
   else if(k==='q'){const pool=it.slice().sort((a,b)=>pri(a)-pri(b));quiz(s.color,pool.slice(0,10),u.title,back)}
   else{if(!wk.length){toast(l===it.length?'Nothing to fix. Great job!':'Do the quiz first.');return}quiz(s.color,shuffle(wk).slice(0,10),'Fix my misses',back)}})}
 const pri=it=>{const s=ist(it.id);let p=0;if(needs(it))p-=6;if(!s.right)p-=3;if(isDue(it))p-=2;if(s.box>=2)p+=3;return p+Math.random()*2};
 
+
+/* ---------- DRAW LINES: matching exactly as on the paper ---------- */
+function lines(groups,gi,title,back,cls){const g=groups[gi],n=g.words.length,link=new Array(n).fill(-1);let checked=false,sel=-1,drag=null;
+ show(header('Draw lines',title,true)+`<div class="stage"><p class="count">${groups.length>1?`Page ${gi+1} of ${groups.length} · `:''}${esc(g.src)}</p>
+  <p class="note" style="text-align:center;margin:2px 0">Drag from a word to its clue, or tap a word then its clue.</p>
+  <div class="mboard" id="mb"><svg id="ms"></svg>
+   ${g.words.map((w,i)=>`<div class="mw" data-w="${i}" style="grid-row:${i+1}"><span>${esc(w)}</span><i class="dot"></i></div>`).join('')}
+   ${g.clues.map((c,j)=>`<div class="mc" data-c="${j}" style="grid-row:${j+1}"><i class="dot"></i><span>${String.fromCharCode(65+j)}. ${esc(c)}</span></div>`).join('')}
+  </div><p class="mfb" id="mf"></p><div class="big-btns" id="mbt"><button class="btn" id="mk" disabled style="opacity:.5">Check</button></div></div>`,back,cls||'');
+ const mb=$('#mb'),svg=$('#ms');
+ const pt=(el)=>{const r=el.querySelector('.dot').getBoundingClientRect(),b=mb.getBoundingClientRect();return [r.left+r.width/2-b.left,r.top+r.height/2-b.top]};
+ const ln=([x1,y1],[x2,y2],c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="6" stroke-linecap="round"/>`;
+ const draw=()=>{let s='';link.forEach((j,i)=>{if(j<0)return;const c=checked?(j===g.ans[i]?'var(--good)':'var(--bad)'):'var(--ink)';s+=ln(pt($(`[data-w="${i}"]`)),pt($(`[data-c="${j}"]`)),c)});
+  if(drag)s+=ln(pt($(`[data-w="${drag.i}"]`)),drag.p,'var(--gold)');svg.innerHTML=s;
+  $$('.mw').forEach(e=>e.classList.toggle('sel',+e.dataset.w===sel));const all=link.every(j=>j>=0),k=$('#mk');if(k&&!checked){k.disabled=!all;k.style.opacity=all?'':'.5'}};
+ const connect=(i,j)=>{link.forEach((x,k)=>{if(x===j)link[k]=-1});link[i]=j;sel=-1;draw()};
+ const at=(e,s)=>{const el=document.elementFromPoint(e.clientX,e.clientY);return el&&el.closest(s)};
+ mb.onpointerdown=e=>{if(checked)return;const w=at(e,'.mw');if(w){drag={i:+w.dataset.w,p:[e.clientX-mb.getBoundingClientRect().left,e.clientY-mb.getBoundingClientRect().top]};sel=drag.i;draw()}
+  else{const c=at(e,'.mc');if(c&&sel>=0)connect(sel,+c.dataset.c)}};
+ mb.onpointermove=e=>{if(!drag)return;const b=mb.getBoundingClientRect();drag.p=[e.clientX-b.left,e.clientY-b.top];draw()};
+ onpointerup=e=>{if(!drag)return;const i=drag.i;drag=null;const c=at(e,'.mc');if(c)connect(i,+c.dataset.c);else draw()};
+ onresize=draw;draw();
+ $('#mk').onclick=()=>{checked=true;let ok=0;link.forEach((j,i)=>{const r=j===g.ans[i];mark(g.id+'_'+i,r);if(r)ok++});draw();(ok===n?ding:bonk)();
+  $('#mf').innerHTML=ok===n?'<span style="color:var(--good)">All right! ⭐</span>':`<span style="color:var(--bad)">${ok} of ${n} right.</span> Red lines go back on the practice list.`;
+  const last=gi===groups.length-1;$('#mbt').innerHTML=`${ok<n?'<button class="btn soft" id="ma">🔁 Try again</button>':''}<button class="btn" id="mn">${last?'Done':'Next page ›'}</button>`;
+  if(ok===n)confetti();
+  const a=$('#ma');if(a)a.onclick=()=>lines(groups,gi,title,back,cls);$('#mn').onclick=()=>last?back():lines(groups,gi+1,title,back,cls)};
+}
 /* ---------- STEP 1: cards ---------- */
 function cards(items,title,back,cls){let i=Math.max(0,items.findIndex(x=>!ist(x.id).c));
  /* try first: answer stays hidden until the child taps an answer or "Show answer". Nothing is scored here. */

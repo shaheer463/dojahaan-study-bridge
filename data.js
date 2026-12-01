@@ -1,6 +1,7 @@
 /* DoJahaan Study Bridge — CONTENT ONLY.
    Claude reads homework photos and adds content here. The app (index.html) never needs rebuilding.
    m: 1 = wrong on paper (starts on the practice list), 2 = left blank / not done, 0 = right on paper.
+   match(...) also shows as a "Draw lines" page, exactly as on paper.
    To add a subject later (Maths, ELA, Islamic Studies): subject(...), then unit(...), then mc/fill/match/oral. */
 (function(){
 const SB = window.SB = {
@@ -15,7 +16,7 @@ function unit(id,title,sub){U={id:S.id+'.'+id,title,sub,items:[]};S.units.push(U
 const add=o=>U.items.push(o);
 function mc(id,src,q,o,a,m=0,v=''){add({id,src,q,o,a,m,v,t:Array.isArray(a)?'multi':'mc'})}
 function oral(id,src,q,ans,m=0,v=''){add({id,src,q,ans,m,v,t:'oral'})}
-function match(id,src,words,clues,ans,m=[]){words.forEach((w,i)=>add({id:id+'_'+i,src,q:'Which one goes with “'+w+'”?',o:clues,a:ans[i],m:m[i]||0,v:'',t:'mc'}))}
+function match(id,src,words,clues,ans,m=[]){(U.match=U.match||[]).push({id,src,words,clues,ans});words.forEach((w,i)=>add({id:id+'_'+i,src,q:'Which one goes with “'+w+'”?',o:clues,a:ans[i],m:m[i]||0,v:'',t:'mc'}))}
 function fill(id,src,bank,rows,m=[]){rows.forEach(([s,w],i)=>add({id:id+'_'+i,src,q:s,o:bank,a:bank.indexOf(w),m:m[i]||0,v:'',t:'mc',bank:true}))}
 const TF=['True','False'];
 
