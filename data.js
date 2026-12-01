@@ -4,7 +4,8 @@
    a "Name one…/Write one…" question becomes choices with one right option (no open answers a child can't check).
    m: 1 = wrong on paper (starts on the practice list), 2 = left blank / not done, 0 = right on paper.
    match(...) also shows as a "Draw lines" page, exactly as on paper.
-   To add a subject later (Maths, ELA, Islamic Studies): subject(...), then unit(...), then mc/fill/match/oral. */
+   Teacher marks on a page (red circles, red written answers) are the answer key.
+   To add a subject later (Maths): subject(...), then unit(...), then mc/fill/match/oral. */
 (function(){
 const SB = window.SB = {
   kids:[{id:'A',name:'Child A',grade:'Grade 1'},{id:'B',name:'Child B',grade:'pages not uploaded yet'}],
@@ -343,6 +344,78 @@ fill('i33',IB+' · Fill in the blanks',['Listen','Salam','Permission','Never','T
  ['When someone speaks to you, ___ attentively.','Listen'],
  ['Yawning comes from ___.','Shaytan']],[2,2,2,2,2,2]);
 
+/* ===================== ELA · Child A (Grade 1 Review Packet, teacher-marked) =====================
+   Teacher's red circles / red written answers are used as the answer key. Red X = m:1, "Incomplete" blanks = m:2.
+   Reading passages (p8 rabbits, p9 Secret Garden) are NOT copied here: the child reads them on the paper packet. */
+subject('ela','ELA','A','ela','Sounds, rhymes, word meanings, sentences, spelling, reading.');
+const E='ELA Review Packet';
+
+unit('snd','Sounds and Rhymes','Packet pages 1–2');
+[['Which letter does flag begin with?',['f','p','m','t'],0,1],
+ ['Which letter does book begin with?',['m','b','p','t'],1,1],
+ ['Which word ends with the same sound as duck?',['web','rock','sun','mice'],1],
+ ['Which word rhymes with log?',['frog','tip','men','cup'],0,1],
+ ['Which word has the same vowel sound as rope?',['pin','mud','hen','boat'],3,1],
+ ['Which word has the same vowel sound as map?',['feet','bike','moon','hat'],3],
+ ['Which word has the same vowel sound as red?',['moon','leg','feet','bike'],1],
+ ['Which word rhymes with fox?',['men','cup','box','tip'],2]]
+ .forEach(([q,o,a,m],i)=>mc('L1_'+i,E+' p1 · Circle the best answer',q,o,a,m||0));
+match('L2',E+' p2 · Draw a line to match each pair of rhyming words',['day','cap','pan','bear','ring','book','sun','rake'],['look','cake','chair','map','run','play','sing','fan'],[5,3,7,2,6,0,4,1],[2,2,2,2,2,2,2,2]);
+fill('L3',E+' p2 · Use the clues to write a word from the word bank',['make','came','late','take','gate'],[
+ ['Starts like cup and ends like name: ___','came'],
+ ['Starts like map and ends like take: ___','make'],
+ ['Starts like lid and ends like gate: ___','late']],[0,0,1]);
+
+unit('mean','Word Meanings','Packet page 3');
+match('L4',E+' p3 · Match words with the same meaning',['center','glad','begin','insects','speedy'],['bugs','start','fast','middle','happy'],[3,4,1,0,2]);
+match('L5',E+' p3 · Match words with opposite meanings',['tiny','easy','wet','first','open'],['dry','closed','large','last','hard'],[2,4,0,3,1]);
+mc('L6',E+' p3','Circle the word for something that rings.',['sock','bell','tree','pillow'],1);
+
+unit('sent','Words in Sentences','Packet pages 4–5');
+fill('L7',E+' p4 · Use the words to finish each sentence',['reads','float','books','bigger'],[
+ ['Maya ___ a story each night.','reads'],
+ ['The leaves ___ on top of the water.','float'],
+ ['That box is ___ than this one.','bigger'],
+ ['We put four ___ on the shelf.','books']]);
+mc('L8',E+' p4 · Write each word in the group where it belongs','Tap ALL the Things to Eat.',['eggs','sing','toast','read','swim','jam'],[0,2,5]);
+mc('L9',E+' p4 · Write each word in the group where it belongs','Tap ALL the Things to Do.',['eggs','sing','toast','read','swim','jam'],[1,3,4]);
+mc('L10',E+' p4 · Circle the word that does not belong','Circle the word that does not belong: bird, truck, rabbit, dog',['bird','truck','rabbit','dog'],1);
+mc('L11',E+' p4 · Circle the word that does not belong','Circle the word that does not belong: coat, dress, rice, hat',['coat','dress','rice','hat'],2);
+[['Can i feed the birds?',['Can I feed the birds?','can i feed the birds?'],0],
+ ['My aunt lives in dearborn.',['My aunt lives in Dearborn.','My aunt lives in dearborn.'],0],
+ ['Our trip starts on tuesday.',['Our trip starts on Tuesday.','our trip starts on tuesday.'],0,2]]
+ .forEach(([q,o,a,m],i)=>mc('L12_'+i,E+' p5 · Rewrite each sentence with the capital letter it needs','Fix the capital letter: “'+q+'”',o,a,m||0));
+[['I read a book',0],['Where did the bird land',1],['What a fun day',2]]
+ .forEach(([q,a],i)=>mc('L13_'+i,E+' p5 · Write a period, question mark, or exclamation point',q+' ___',['.','?','!'],a));
+mc('L14',E+' p5','Circle the complete sentence.',['Lia fed the birds.','The small birds.','In the yard.'],0);
+mc('L15',E+' p5','Circle the sentence with correct capitals and punctuation.',['the bell rang.','The bell rang','The bell rang.'],2,1);
+
+unit('spell','Spelling, ABC Order, Word Endings','Packet pages 6–7');
+[['first','frst','furst',0],['sumthing','somethin','something',2],['prety','pretty','pretey',1],['watr','water','watter',1],['hows','house','hous',1]]
+ .forEach(([a,b,c,k],i)=>mc('L16_'+i,E+' p6 · Circle the word that is spelled correctly','Circle the word that is spelled correctly.',[a,b,c],k,2));
+[['white','brown','grean',2],['park','trunck','bank',1],['birde','cat','dog',0]]
+ .forEach(([a,b,c,k],i)=>mc('L17_'+i,E+' p6 · Circle the word that is spelled wrong','Circle the word that is spelled wrong.',[a,b,c],k,2));
+mc('L18',E+' p6 · Circle the word that comes first in ABC order','Which word comes first in ABC order?',['dog','turtle','fish'],0,2);
+mc('L19',E+' p6 · Write these words in ABC order','Put cat, ant, dog in ABC order.',['ant, cat, dog','cat, ant, dog','dog, cat, ant'],0,2);
+fill('L20',E+' p7 · Add -s. Write the word for more than one',['kites','piles'],[['kite → ___','kites'],['pile → ___','piles']]);
+mc('L21',E+' p7','Circle the word that means more than one.',['glass','glasses'],1);
+mc('L22',E+' p7','Circle the word that means more than one.',['foxes','fox'],0);
+fill('L23',E+' p7 · Add -ing. Write the new word',['asking','resting','packing','helping','planting'],[
+ ['ask + ing = ___','asking'],['rest + ing = ___','resting'],['pack + ing = ___','packing'],['help + ing = ___','helping'],['plant + ing = ___','planting']]);
+mc('L24',E+' p7','She is ___ a bag.',['packing','packs','pack'],0);
+
+unit('read','Reading: Rabbits and The Secret Garden','Packet pages 8–10 · read the story on the paper first');
+mc('L25',E+' p8 “What About Rabbits?”','What is this story mostly about?',['rabbits','plants','farming'],0);
+mc('L26',E+' p8 “What About Rabbits?”','Where might pet rabbits sleep?',['in a field','a pen or cage','under a blanket'],1);
+[['Why do some farmers not like rabbits?',['Because rabbits eat the vegetables farmers grow.','Because rabbits have long ears.'],0],
+ ['What are good foods for pet rabbits?',['Grains, vegetables, and grass.','Candy and cake.'],0],
+ ['Why did people not visit the garden?',['Some people thought the garden was scary.','The garden was too small.'],0,1],
+ ['What did Sophia see when she went inside the garden?',['Colorful flowers, a fountain, and little fish.','Cars and a big road.'],0,1],
+ ['What did Sophia find on the bench?',['A dusty book.','Some sand.'],0,1],
+ ['What did the book say about the garden?',['This garden is special. Take care of it, and it will bring you peace.','This garden is scary. Stay away.'],0],
+ ['Why did Sophia decide to keep the garden a secret?',['Because it was special and she wanted it for herself.','Because she did not like it.'],0]]
+ .forEach(([q,o,a,m],i)=>mc('L27_'+i,E+' p10 · Written Responses (write a complete sentence on paper)',q,o,a,m||0));
+
 /* ===================== SPELLING — every word misspelled on the pages =====================
    [word, kid, sentence]. Words with n first: Child A often writes h for n. */
 SB.words=[
@@ -359,6 +432,7 @@ SB.words=[
  ['smell','A','We use our nose to smell.'],['fruit','A','The apple on the plant is the fruit.'],['cheese','A',''],
  ['Quran','A','The Quran cannot be touched without wudu.'],['body','A','Wudu cleans our body.'],['believe','A','The people of Thamud did not believe.'],
  ['killed','A','They killed the she-camel.'],['miracle','A','The she-camel was a miracle of Allah.'],['hurt','A','Do not hurt the she-camel.'],
+ ['special','A','This garden is special.'],['garden','A','Sophia found a secret garden.'],['bigger','A','That box is bigger than this one.'],['books','A','We put four books on the shelf.'],['Tuesday','A','Our trip starts on Tuesday.'],['vegetables','A','Rabbits eat vegetables.'],['grass','A','Rabbits eat grass.'],['flowers','A','Sophia saw flowers of all colors.'],
  ['liar','A','They called him a liar.'],['castles','A','Thamud had castles.'],['sounds','A','The punishment was a loud sound.'],['enter','A','Do not enter without permission.'],['should','A','We should remember the blessings of Allah.']
 ];
 
