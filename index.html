@@ -148,6 +148,29 @@ textarea{width:100%;min-height:110px;font:14px/1.4 ui-monospace,monospace;border
 canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:9;width:100%;height:100%}
 .shake{animation:shake .4s}@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---------- printables: US Letter, black and white, large type ---------- */
+.prow{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:18px;padding:10px 12px;box-shadow:0 4px 0 var(--line);margin:0 0 10px}
+.prow b{flex:1;font-size:18px}.prow small{display:block;color:var(--muted);font-weight:600}
+.prow .btn{padding:8px 14px;font-size:17px;min-height:44px}
+.psub{margin:18px 4px 8px;font-size:20px}
+#print{display:none}
+@media print{
+ @page{size:letter;margin:0.6in}
+ body{background:#fff!important}
+ body>*:not(#print){display:none!important}
+ #print{display:block;color:#000;font:18px/1.45 Arial,Helvetica,sans-serif}
+ #print h1{font-size:26px;margin:0 0 4px}#print .nm{margin:0 0 14px;font-size:18px}
+ #print .sec{font-size:14px;color:#000;margin:16px 0 4px;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid #000}
+ #print .q{break-inside:avoid;margin:10px 0}
+ #print .op{margin:4px 0 0 26px}
+ #print .bank{border:2px solid #000;padding:8px 12px;margin:6px 0;font-weight:700;word-spacing:14px}
+ #print .ln{border-bottom:1px solid #000;height:30px}
+ #print table{border-collapse:collapse;width:100%}#print td{padding:8px 6px;vertical-align:middle}
+ #print .sp td{border:1.5px solid #000;height:46px;font-size:22px}
+ #print .key{break-before:page}
+ #print .cal,#print .pic,#print table.chart{max-width:60%}
+ #print svg{color:#000}
+}
 .mboard{position:relative;display:grid;grid-template-columns:38% 1fr 52%;row-gap:8px;user-select:none;-webkit-user-select:none;margin:8px 0 14px}
 .mboard svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .mw,.mc{display:flex;align-items:center;gap:6px;background:var(--sky);border-radius:14px;padding:5px 8px;min-height:46px;font-size:17px;font-weight:700;line-height:1.2;border:3px solid transparent;overflow-wrap:anywhere}
@@ -163,7 +186,7 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:9;width:100%;height
 <div id="toastw"></div>
 <script src="data.js"></script>
 <script>
-const APP_VERSION = '1.2.0';
+const APP_VERSION = '1.3.0';
 {
 const SB = window.SB;
 const $ = (q,r=document)=>r.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)];
@@ -244,6 +267,7 @@ function home(){
    ${L.length?`<button class="door w" id="goW"><span class="ico">✏️</span><h2>Spelling</h2><p>${myWords().length} words from your pages. Look, say, cover, write, check.</p><div class="pl">${ws} of ${L.length*3} stars</div><div class="prog"><i style="width:${ws/(L.length*3)*100}%"></i></div></button>`:''}
    ${allMatch().length?`<button class="door p" id="goM"><span class="ico">✏️</span><h2>Draw lines</h2><p>${allMatch().length} matching pages from your school papers. Drag from a word to its clue.</p></button>`:''}
    <a class="door q" href="${esc(SB.quranUrl)}" target="_blank" rel="noopener"><span class="ico">📖</span><h2>Quran</h2><p>Opens Hifz Bridge: listen, recite, ayah puzzle.</p><div class="pl">Daily: new lesson · recent review · old review</div></a>
+   <button class="door p" id="goPr"><span class="ico">🖨️</span><h2>Print pages</h2><p>Clean copies of the school pages to write on. Answer key on its own page.</p></button>
    <button class="door p" id="goP"><span class="ico">🧑‍🏫</span><h2>Parent</h2><p>This week's checklist, progress, backup.</p></button>
   </div>
   ${!mySubjects().length?`<p class="note">No school pages for ${esc(kid.name)} yet. Upload them to the Project and Claude will add them here.</p>`:''}
@@ -252,7 +276,7 @@ function home(){
  $$('[data-s]').forEach(b=>b.onclick=()=>subjectHome(b.dataset.s));
  const d=$('#goDue');if(d)d.onclick=()=>quiz(null,shuffle(due).sort((a,b)=>needs(b)-needs(a)).slice(0,10),'Due today',home);
  const gm=$('#goM');if(gm)gm.onclick=matchList;
- const w=$('#goW');if(w)w.onclick=levelList;$('#goP').onclick=gate;
+ const w=$('#goW');if(w)w.onclick=levelList;$('#goP').onclick=gate;$('#goPr').onclick=printList;
 }
 
 /* ---------- SUBJECT → UNITS ---------- */
@@ -280,6 +304,37 @@ function unitHome(sid,uid){const s=subj(sid),u=s.units.find(x=>x.id===uid),it=u.
 const pri=it=>{const s=ist(it.id);let p=0;if(needs(it))p-=6;if(!s.right)p-=3;if(isDue(it))p-=2;if(s.box>=2)p+=3;return p+Math.random()*2};
 
 
+
+/* ---------- PRINT PAGES: worksheet + answer key, built from the same data ---------- */
+function printList(){const S=mySubjects(),L=levels();
+ show(header('Print pages','Home',true)+`<p class="intro">Pick a unit, then tap Print. The worksheet copies the questions from the school pages; the answer key prints on a separate page. "Practice list" prints only the questions still to practice.</p>
+ ${S.map(s=>`<h3 class="psub">${esc(s.name)}</h3>${s.units.map(u=>{const w=u.items.filter(needs).length;return `<div class="prow"><b>${esc(u.title)}<small>${esc(u.sub)}</small></b><button class="btn" data-pr="${u.id}">🖨️ Print</button>${w?`<button class="btn soft" data-pw="${u.id}">Practice list (${w})</button>`:''}</div>`}).join('')}`).join('')}
+ ${L.length?`<h3 class="psub">Spelling</h3>${L.map((x,i)=>`<div class="prow"><b>Level ${i+1}<small>${x.map(w=>w[0]).slice(0,5).join(', ')}…</small></b><button class="btn" data-ps="${i}">🖨️ Print</button></div>`).join('')}`:''}`,home);
+ const U=id=>S.flatMap(s=>s.units).find(u=>u.id===id);
+ $$('[data-pr]').forEach(b=>b.onclick=()=>{const u=U(b.dataset.pr);doPrint(sheet(u.title,u.items,u.match))});
+ $$('[data-pw]').forEach(b=>b.onclick=()=>{const u=U(b.dataset.pw);doPrint(sheet(u.title+' · practice list',u.items.filter(needs),u.match))});
+ $$('[data-ps]').forEach(b=>b.onclick=()=>doPrint(spellSheet(+b.dataset.ps)))}
+function doPrint(html){let p=$('#print');if(!p){p=document.createElement('div');p.id='print';document.body.appendChild(p)}p.innerHTML=html;setTimeout(()=>window.print(),50)}
+const LINES=n=>'<div class="ln"></div>'.repeat(n);
+function sheet(title,items,groups){groups=groups||[];let n=0,src='',ws='',ks='';const done=new Set();
+ const head=s=>{if(s!==src){src=s;ws+=`<p class="sec">${esc(s)}</p>`}};
+ items.forEach(it=>{if(done.has(it.id))return;
+  const g=groups.find(g=>it.id.startsWith(g.id+'_'));
+  if(g){const ks2=g.words.map((_,k)=>g.id+'_'+k),inSet=items.filter(x=>ks2.includes(x.id));inSet.forEach(x=>done.add(x.id));head(g.src);n++;
+   ws+=`<div class="q"><b>${n}.</b> Draw a line from each word to its match.<table>${g.words.map((w,k)=>`<tr><td style="width:40%">${k+1}. ${esc(w)} &nbsp;●</td><td></td><td style="width:50%">● &nbsp;${String.fromCharCode(65+k)}. ${esc(g.clues[k])}</td></tr>`).join('')}</table></div>`;
+   ks+=`<p><b>${n}.</b> ${g.words.map((w,k)=>`${k+1}–${String.fromCharCode(65+g.ans[k])}`).join(' &nbsp; ')}</p>`;return}
+  if(it.bank){const pre=it.id.replace(/_\d+$/,''),rows=items.filter(x=>x.bank&&x.id.replace(/_\d+$/,'')===pre);rows.forEach(x=>done.add(x.id));head(it.src);n++;
+   ws+=`<div class="q"><b>${n}.</b> Fill in the blanks. Use the words in the box.<div class="bank">${it.o.map(esc).join(' &nbsp; ')}</div>${rows.map((x,k)=>`<p class="op">${String.fromCharCode(97+k)}) ${esc(x.q).replace(/_{3}/g,'______________')}</p>`).join('')}</div>`;
+   ks+=`<p><b>${n}.</b> ${rows.map((x,k)=>`${String.fromCharCode(97+k)}) ${esc(x.o[x.a])}`).join(' · ')}</p>`;return}
+  done.add(it.id);head(it.src);n++;const tf=it.o&&it.o.length===2&&it.o[0]==='True';
+  ws+=`<div class="q">${visual(it.v)}<b>${n}.</b> ${esc(it.q).replace(/_{3}/g,'______________')}${
+   it.t==='oral'?LINES(2):tf?' &nbsp; <b>True / False</b>':`${it.t==='multi'?' <i>(Circle ALL that are right.)</i>':''}${it.o.every(o=>o.length<16)?`<p class="op">${it.o.map((o,k)=>`${L6[k]}. ${esc(o)}`).join(' &nbsp;&nbsp;&nbsp; ')}</p>`:it.o.map((o,k)=>`<p class="op">${L6[k]}. ${esc(o)}</p>`).join('')}`}</div>`;
+  ks+=`<p><b>${n}.</b> ${esc(it.t==='oral'?it.ans:tf?it.o[it.a]:answerText(it))}</p>`});
+ return `<h1>${esc(title)}</h1><p class="nm">Name ____________________ &nbsp; Date ____________</p>${ws}<div class="key"><h1>Answer key · ${esc(title)}</h1>${ks}</div>`}
+function spellSheet(i){const L=levels()[i];
+ return `<h1>Spelling · Level ${i+1}</h1><p class="nm">Name ____________________ &nbsp; Date ____________</p><p>Look and say the word. Cover it. Write it. Check it.</p>
+ <table class="sp"><tr><td><b>Look · Say</b></td><td><b>Write</b></td><td><b>Write again</b></td><td style="width:16%"><b>Check ✓</b></td></tr>${L.map(w=>`<tr><td>${esc(w[0])}</td><td></td><td></td><td></td></tr>`).join('')}</table>
+ <div class="key"><h1>Sentences to say · Level ${i+1}</h1>${L.map(w=>`<p><b>${esc(w[0])}</b>${w[2]?' — '+esc(w[2]):''}</p>`).join('')}</div>`}
 /* ---------- DRAW LINES: matching exactly as on the paper ---------- */
 const allMatch=()=>mySubjects().flatMap(s=>s.units.flatMap(u=>(u.match||[]).map(g=>({g,s,u}))));
 const matchDone=g=>g.words.every((_,k)=>learned({id:g.id+'_'+k}));
