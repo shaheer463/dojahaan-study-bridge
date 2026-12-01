@@ -416,6 +416,39 @@ mc('L26',E+' p8 “What About Rabbits?”','Where might pet rabbits sleep?',['in
  ['Why did Sophia decide to keep the garden a secret?',['Because it was special and she wanted it for herself.','Because she did not like it.'],0]]
  .forEach(([q,o,a,m],i)=>mc('L27_'+i,E+' p10 · Written Responses (write a complete sentence on paper)',q,o,a,m||0));
 
+unit('hw2','Homework Packet 2','Sounds, meanings, sentences, endings, “Clouds in the Sky”');
+const H2='ELA Homework Packet 2';
+[['Which letter does nest begin with?',['m','t','s','n'],3],
+ ['Which word starts with the same sound as dog (the picture)?',['moon','door','plant','sock'],1],
+ ['Which word ends with the same sound as web?',['bug','job','hat','van'],1],
+ ['Which word rhymes with hen?',['pan','ten','hop','dot'],1],
+ ['Which word has the same vowel sound as cape?',['cake','cap','cot','kit'],0],
+ ['Which word has the same vowel sound as duck?',['dark','rock','mud','day'],2]]
+ .forEach(([q,o,a],i)=>mc('P2a_'+i,H2+' p1 · Circle the best answer',q,o,a));
+match('P2b',H2+' p2 · Draw a line to match the rhyming words',['cat','ring','bed','tuck'],['red','duck','hat','wing'],[2,3,0,1]);
+match('P2c',H2+' p2 · Match words with the same meaning',['path','choose','brave'],['pick','bold','trail'],[2,0,1],[1,1,0]);
+match('P2d',H2+' p2 · Match words with opposite meanings',['early','push','start'],['finish','late','pull'],[1,2,0]);
+[['May i hold the bag?',['May I hold the bag?','May I hold the bag'],0],
+ ['My friend luis packed a snack.',['My friend Luis packed a snack.','M friend Luis packed a snack'],0]]
+ .forEach(([q,o,a],i)=>mc('P2e_'+i,H2+' p3 · Rewrite each sentence with the capital letter it needs','Fix the capital letter (and keep the end mark): “'+q+'”',o,a,1));
+[['The bag is on the floor',0],['Did you find the bag',1],['What a big bag',2]]
+ .forEach(([q,a],i)=>mc('P2f_'+i,H2+' p3 · Write a period, question mark, or exclamation point',q+' ___',['.','?','!'],a));
+fill('P2g',H2+' p3 · Use the words in the box to finish each sentence',['apples','heavier','packs'],[
+ ['Luis ___ his lunch.','packs'],['He puts two ___ in his bag.','apples'],['The full bag is ___ than the empty one.','heavier']]);
+[['coud','cloud','clowd',1],['fish','fisch','fihs',0],['gren','grean','green',2]]
+ .forEach(([a,b,c,k],i)=>mc('P2h_'+i,H2+' p4 · Circle the word spelled correctly in each row','Circle the word spelled correctly.',[a,b,c],k));
+mc('P2i',H2+' p4 · Write these words in ABC order','Put sun, leaf, bug in ABC order.',['bug, leaf, sun','sun, leaf, bug','leaf, bug, sun'],0);
+fill('P2j',H2+' p4 · Add -s or -es / add -ing',['stars','dishes','looking','painting'],[
+ ['star → ___','stars'],['dish → ___','dishes'],['look + ing = ___','looking'],['paint + ing = ___','painting']],[0,0,0,1]);
+[['What is this passage mostly about?',['clouds','windows','cotton'],0],
+ ['What moves clouds across the sky?',['rain','ice','wind'],2],
+ ['When do drops fall as rain?',['when frozen','when heavy','when wind stops'],1,1],
+ ['All clouds bring rain.',TF,1],
+ ['A cloud can change shape.',TF,0],
+ ['What are two things clouds are made of?',['Clouds are made of tiny drops of water and tiny bits of ice.','Clouds are made of cotton and paper.'],0],
+ ['What might you see if you look back at a cloud later?',['The cloud might have moved or changed shape.','The cloud turns into a bird.'],0]]
+ .forEach(([q,o,a,m],i)=>mc('P2k_'+i,H2+' p6 · Reading Questions (read “Clouds in the Sky” on page 5 first)',q,o,a,m||0));
+
 /* ===================== SPELLING — every word misspelled on the pages =====================
    [word, kid, sentence]. Words with n first: Child A often writes h for n. */
 SB.words=[
@@ -432,6 +465,7 @@ SB.words=[
  ['smell','A','We use our nose to smell.'],['fruit','A','The apple on the plant is the fruit.'],['cheese','A',''],
  ['Quran','A','The Quran cannot be touched without wudu.'],['body','A','Wudu cleans our body.'],['believe','A','The people of Thamud did not believe.'],
  ['killed','A','They killed the she-camel.'],['miracle','A','The she-camel was a miracle of Allah.'],['hurt','A','Do not hurt the she-camel.'],
+ ['heavier','A','The full bag is heavier than the empty one.'],['painting','A','She is painting a cloud.'],['clouds','A','Wind moves clouds across the sky.'],['ice','A','Clouds are made of water and ice.'],
  ['special','A','This garden is special.'],['garden','A','Sophia found a secret garden.'],['bigger','A','That box is bigger than this one.'],['books','A','We put four books on the shelf.'],['Tuesday','A','Our trip starts on Tuesday.'],['vegetables','A','Rabbits eat vegetables.'],['grass','A','Rabbits eat grass.'],['flowers','A','Sophia saw flowers of all colors.'],
  ['liar','A','They called him a liar.'],['castles','A','Thamud had castles.'],['sounds','A','The punishment was a loud sound.'],['enter','A','Do not enter without permission.'],['should','A','We should remember the blessings of Allah.']
 ];
